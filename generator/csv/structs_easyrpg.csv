@@ -3,3 +3,4 @@ ldb,StringVariable,,1
 lsd,SaveEasyRpgData,,0
 lsd,SaveEasyRpgWindow,,1
 lsd,SaveEasyRpgText,,0
+lsd,ManiacBattleAnimation,,1

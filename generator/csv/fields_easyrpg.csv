@@ -13,11 +13,22 @@ SaveEventExecState,easyrpg_active,f,Boolean,0xC9,False,0,0,When true state of an
 SaveEventExecState,easyrpg_string,f,DBString,0xCA,,0,0,Preserved string data of an event
 SaveEventExecState,easyrpg_parameters,f,Vector<Int32>,0xCB,,0,0,Preserved int parameter of an event
 SaveEventExecState,easyrpg_runtime_flags,f,EasyRpgStateRuntime_Flags,0xCC,0,0,0,Runtime changes to the engine config
+SaveScreen,maniac_battle_animations,f,Array<ManiacBattleAnimation>,0x32,,0,0,"Map battle animations. Maniacs 211010+: replaces battleanim_* (0x2B-0x2F), which are no longer read or written"
+SaveScreen,maniac_zoom_current_x,f,Double,0x33,0.0,0,0,Zoom: current centre x in pixels
+SaveScreen,maniac_zoom_finish_x,f,Double,0x34,0.0,0,0,Zoom: target centre x in pixels
+SaveScreen,maniac_zoom_current_y,f,Double,0x35,0.0,0,0,Zoom: current centre y in pixels
+SaveScreen,maniac_zoom_finish_y,f,Double,0x36,0.0,0,0,Zoom: target centre y in pixels
+SaveScreen,maniac_zoom_current_magnify,f,Double,0x37,0.0,0,0,Zoom: current magnification in percent
+SaveScreen,maniac_zoom_finish_magnify,f,Double,0x38,0.0,0,0,Zoom: target magnification in percent
+SaveScreen,maniac_zoom_time_left,f,Int32,0x39,0,0,0,Zoom: remaining transition frames
+SaveScreen,maniac_zoom_layer,f,Int32,0x3A,0,0,0,Zoom: drawing layer the zoom applies to
 SavePicture,easyrpg_flip,f,Enum<EasyRpgFlip>,0xC8,0,0,1,How to flip the picture
 SavePicture,easyrpg_blend_mode,f,Int32,0xC9,0,0,1,Blend mode to use for blit. See Bitmap::BlendMode
 SavePicture,easyrpg_type,f,Enum<EasyRpgPictureType>,0xCA,0,0,1,Type of this picture
 SavePicture,maniac_current_magnify_height,f,Double,0x0A,100.0,0,0,Current zoom level of picture (y direction).
 SavePicture,maniac_image_data,f,Vector<UInt8>,0x1C,,0,0,Deflate compressed image data of a picture modified with EditPicture command
+SavePicture,maniac_spritesheet_loop_start,f,Int32,0x1D,0,0,0,First spritesheet frame of a range animation (0-based)
+SavePicture,maniac_spritesheet_loop_end,f,Int32,0x1E,0,0,0,Last spritesheet frame of a range animation (0-based)
 SavePicture,maniac_finish_magnify_height,f,Int32,0x24,100,0,0,Final zoom level to animate picture to (y direction).
 SaveEasyRpgWindow,texts,f,Array<SaveEasyRpgText>,0x01,,0,0,Texts to render
 SaveEasyRpgWindow,width,f,Int32,0x02,0,0,0,Window width (px)
@@ -33,6 +44,14 @@ SaveEasyRpgText,font_size,f,Int32,0x05,12,0,0,Font size
 SaveEasyRpgText,letter_spacing,f,Int32,0x06,0,0,0,Additional spacing between letters
 SaveEasyRpgText,line_spacing,f,Int32,0x07,4,0,0,Additional spacing between lines
 SaveEasyRpgText,flags,f,SaveEasyRpgText_Flags,0x08,3,0,0,Various text settings
+ManiacBattleAnimation,animation_id,f,Ref<Animation>,0x01,0,0,0,Battle animation shown in this slot
+ManiacBattleAnimation,target,f,Int32,0x02,0,0,0,Target Event ID
+ManiacBattleAnimation,frame,f,Int32,0x03,0,0,0,Current frame
+ManiacBattleAnimation,position_mode,f,Int32,0x04,0,0,0,Position mode (target or coordinates)
+ManiacBattleAnimation,active,f,Boolean,0x05,False,0,0,Animation is running
+ManiacBattleAnimation,x,f,Int32,0x06,0,0,0,X coordinate (coordinate position mode)
+ManiacBattleAnimation,y,f,Int32,0x07,0,0,0,Y coordinate (coordinate position mode)
+ManiacBattleAnimation,keep,f,Boolean,0x08,False,0,0,Keep the animation graphics loaded when the slot ends
 SaveMapEventBase,easyrpg_move_failure_count,f,Int32,0xC9,0,0,0,Tracks how often the current move operation in a move route failed
 SaveMapEventBase,easyrpg_clone_map_id,f,UInt32,0xCA,0,0,0,The original map id of a cloned event
 SaveMapEventBase,easyrpg_clone_event_id,f,UInt32,0xCB,0,0,0,The original event id of a cloned event
@@ -54,12 +73,14 @@ SaveSystem,maniac_message_hook_callback_system_string_variable,f,Int32,0x44,0,0,
 SaveSystem,maniac_message_hook_callback_user_variable,f,Int32,0x45,0,0,0,Variable (starting range) populated when hook is invoked
 SaveSystem,maniac_message_hook_callback_user_string_variable,f,Int32,0x46,0,0,0,String Variable populated when hook is invoked (TODO: Difference between System and User callback)
 SaveSystem,maniac_battle_origin,f,Int32,0x85,0,0,0,Position of the Battle Screen
+SaveSystem,maniac_message_ignore_mouse,f,Boolean,0x86,True,0,0,Mouse buttons do not advance messages
+SaveSystem,maniac_access_flags,f,ManiacAccess_Flags,0x87,0,0,0,Features disabled by Change Save Access / Change Main Menu Access
 SaveSystem,maniac_frameskip,,Int32,0x88,0,0,0,"FatalMix Frameskip (0=None, 1=1/5, 2=1/3, 3=1/2)"
 SaveSystem,maniac_picture_limit,,Int32,0x89,1000,0,0,FatalMix Picture Limit
 SaveSystem,maniac_options,,Vector<UInt8>,0x8A,,0,0,"Various FatalMix options (XX XA XB XC). A: MsgSkip OFF/RShift (0/4) B: TestPlay Keep/ON/OFF (0/2/4), C: Pause focus lost Wait/Run (0/1)"
 SaveSystem,maniac_joypad_bindings,,Vector<UInt8>,0x8B,,0,0,"JoyLeft, JoyRight, JoyUp, JoyDown, Joy1, ... Joy12"
-SaveSystem,maniac_message_spacing_char,f,Int32,0x8E,-1,0,0,Additional spacing between characters in the message window (Editor value - 1); < 0 = System default (0)
-SaveSystem,maniac_message_spacing_line,f,Int32,0x8F,-1,0,0,Additional spacing between lines in the message window (Editor value - 1); < 0 = System default (4)
+SaveSystem,maniac_message_letter_spacing,f,Int32,0x8E,-1,0,0,Additional spacing between characters in the message window (Editor value - 1); < 0 = System default (0)
+SaveSystem,maniac_message_line_spacing,f,Int32,0x8F,-1,0,0,Additional spacing between lines in the message window (Editor value - 1); < 0 = System default (4)
 BattleCommands,easyrpg_default_atb_mode,f,Enum<SaveSystem_AtbMode>,0xC8,-1,0,1,Default ATB mode of RPG 2003 battle system
 BattleCommands,easyrpg_enable_battle_row_command,f,Boolean,0xC9,True,0,1,If the row command should be enabled in RPG Maker 2003 battles
 BattleCommands,easyrpg_sequential_order,f,Boolean,0xCA,False,0,1,If alternative and gauge style battles should behave like traditional style battles

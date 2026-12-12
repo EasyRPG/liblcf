@@ -44,3 +44,11 @@ ManiacFileHook,reserved_1,0
 ManiacFileHook,cancel,0
 ManiacFileHook,every_frame,0
 ManiacFileHook,cursor_move,0
+ManiacAccess,disable_save,0
+ManiacAccess,reserved_1,0
+ManiacAccess,disable_menu,0
+ManiacAccess,disable_fullscreen_key,0
+ManiacAccess,disable_media_options_key,0
+ManiacAccess,disable_debug_key,0
+ManiacAccess,reserved_2,0
+ManiacAccess,disable_reset_key,0

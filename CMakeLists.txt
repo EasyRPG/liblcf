@@ -105,6 +105,7 @@ set(LCF_SOURCES
 	src/generated/lmu_eventpagecondition_flags.h
 	src/generated/lmu_map.cpp
 	src/generated/lmu_moveroute.cpp
+	src/generated/lsd_maniacbattleanimation.cpp
 	src/generated/lsd_save.cpp
 	src/generated/lsd_saveactor.cpp
 	src/generated/lsd_savecommonevent.cpp
@@ -128,6 +129,7 @@ set(LCF_SOURCES
 	src/generated/lsd_savepicture_flags.h
 	src/generated/lsd_savescreen.cpp
 	src/generated/lsd_savesystem.cpp
+	src/generated/lsd_savesystem_maniac_access_flags.h
 	src/generated/lsd_savesystem_maniac_message_hook_flags.h
 	src/generated/lsd_savetarget.cpp
 	src/generated/lsd_savetitle.cpp
@@ -158,6 +160,7 @@ set(LCF_SOURCES
 	src/generated/rpg_eventpagecondition.cpp
 	src/generated/rpg_item.cpp
 	src/generated/rpg_learning.cpp
+	src/generated/rpg_maniacbattleanimation.cpp
 	src/generated/rpg_map.cpp
 	src/generated/rpg_mapinfo.cpp
 	src/generated/rpg_movecommand.cpp
@@ -257,6 +260,7 @@ set(LCF_HEADERS
 	src/generated/lcf/rpg/fwd.h
 	src/generated/lcf/rpg/item.h
 	src/generated/lcf/rpg/learning.h
+	src/generated/lcf/rpg/maniacbattleanimation.h
 	src/generated/lcf/rpg/map.h
 	src/generated/lcf/rpg/mapinfo.h
 	src/generated/lcf/rpg/movecommand.h
