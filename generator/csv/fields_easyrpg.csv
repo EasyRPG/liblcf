@@ -110,6 +110,7 @@ Item,easyrpg_using_message,f,DBString,0xC9,DBString(kDefaultMessage),0,0,Item us
 Item,easyrpg_max_count,f,Int32,0xCA,-1,0,0,How many the player can carry of this item
 State,easyrpg_immune_states,t,DBBitArray,0xC8,,0,0,States cleared on infliction by this state
 State,easyrpg_immune_states,f,DBBitArray,0xC9,,0,0,States cleared on infliction by this state
+State,maniac_no_battle_turn_elapse,f,Boolean,0x28,False,0,0,The turn counter of the state does not advance in battle
 Terrain,easyrpg_damage_in_percent,f,Boolean,0xC8,False,0,0,If the terrain damage is a percentage
 Terrain,easyrpg_damage_can_kill,f,Boolean,0xC9,False,0,0,If the terrain damage can kill the actors
 Terms,maniac_item_received_a,f,DBString,0xA1,,0,0,Part 1 of item received message (item_received is part 2)
@@ -118,6 +119,8 @@ Terms,maniac_level_up_b,f,DBString,0xA3,,0,0,Part 3 of level up message (level_u
 Terms,maniac_level_up_c,f,DBString,0xA4,,0,0,Part 4 of level up message
 Terms,maniac_exp_received_a,f,DBString,0xA5,,0,0,Part 1 of exp message (exp_received is part 2)
 Terms,maniac_skill_learned_a,f,DBString,0xA6,,0,0,Part 1 of skill learning message (skill_learned is part 2)
+Terms,maniac_name_input_done,f,DBString,0xAB,,0,0,Name input: label of the done key (empty = built-in)
+Terms,maniac_name_input_pages,f,DBString,0xAC,,0,0,"Name input pages: U+0001-separated pairs of page label and key characters (empty = built-in pages)"
 Terms,easyrpg_item_number_separator,f,DBString,0xC8,DBString(kDefaultTerm),0,0,Item number separator
 Terms,easyrpg_skill_cost_separator,f,DBString,0xC9,DBString(kDefaultTerm),0,0,Skill cost separator
 Terms,easyrpg_equipment_arrow,f,DBString,0xCA,DBString(kDefaultTerm),0,0,Equipment window arrow
@@ -138,6 +141,26 @@ Terms,easyrpg_battle2k3_escape,f,DBString,0xD8,DBString(kDefaultTerm),0,1,RPG Ma
 Terms,easyrpg_battle2k3_special_combat_back,f,DBString,0xD9,,0,1,Message for back and pincer attack
 Terms,easyrpg_battle2k3_skill,f,DBString,0xDA,DBString(kDefaultTerm),0,1,RPG Maker 2003 battle general skill start notification
 Terms,easyrpg_battle2k3_item,f,DBString,0xDB,DBString(kDefaultTerm),0,1,RPG Maker 2003 battle general item start notification
+System,maniac_title_hook_common_event_id,f,Ref<CommonEvent>,0x79,0,0,0,Common event run by the title scene hooks; 0 = none
+System,maniac_title_hook_variable_id,f,Ref<Variable>,0x7A,0,0,0,First variable of the title scene hook arguments and results
+System,maniac_title_hook_flags,f,ManiacTitleHook_Flags,0x7B,0,0,0,Title scene hooks to run (one flag per hook event)
+System,maniac_file_hook_common_event_id,f,Ref<CommonEvent>,0x7C,0,0,0,Common event run by the save/load scene hooks; 0 = none
+System,maniac_file_hook_variable_id,f,Ref<Variable>,0x7D,0,0,0,First variable of the save/load scene hook arguments and results
+System,maniac_file_hook_flags,f,ManiacFileHook_Flags,0x7E,0,0,0,Save/load scene hooks to run (one flag per hook event)
+System,maniac_message_font_name,f,DBString,0x80,,0,0,Default message font; empty = built-in font
+System,maniac_message_font_size,f,Int32,0x81,12,0,0,Default message font size in pixels (< 1 = 12)
+System,maniac_message_window_width,f,Int32,0x82,320,0,0,Default message window width in pixels (< 1 = 320)
+System,maniac_message_window_height,f,Int32,0x83,80,0,0,Default message window height in pixels (< 1 = 80)
+System,maniac_message_letter_spacing,f,Int32,0x84,0,0,0,Default additional spacing between characters in pixels (< 0 = 0)
+System,maniac_message_line_spacing,f,Int32,0x85,4,0,0,Default additional spacing between lines in pixels; line pitch = font size + this (< 0 = 4)
+System,maniac_message_face_x,f,Int32,0x86,16,0,0,"Face x margin (left face at x, right face at window width - face width - x)"
+System,maniac_message_face_y,f,Int32,0x87,16,0,0,Face y position in the message window
+System,maniac_message_text_x,f,Int32,0x88,8,0,0,Text x without a left face (< 0 = 8)
+System,maniac_message_text_y,f,Int32,0x89,10,0,0,Text y without a face (< 0 = 8)
+System,maniac_message_text_x_face,f,Int32,0x8A,80,0,0,Text x with a left face (< 0 = face width + 2 * maniac_message_face_x)
+System,maniac_message_text_y_face,f,Int32,0x8B,10,0,0,Text y with a face (< 0 = 10)
+System,maniac_message_face_width,f,Int32,0x8C,48,0,0,Default face width in pixels (< 1 = 48)
+System,maniac_message_face_height,f,Int32,0x8D,48,0,0,Default face height in pixels (< 1 = 48)
 System,easyrpg_alternative_exp,f,Int32,0xC8,0,0,0,Which EXP formula to use: 0=Default 1=2k 2=2k3
 System,easyrpg_battle_options,f,Vector<Int16>,0xC9,"[0,1,2]",0,0,Available battle options where 0=Battle 1=AutoBattle 2=Escape 3=Win 4=Lose
 System,easyrpg_max_actor_hp,f,Int32,0xCA,-1,0,0,Absolute maximum HP value actors can have
