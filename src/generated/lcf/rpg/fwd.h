@@ -40,6 +40,7 @@ namespace rpg {
 	class EventPageCondition;
 	class Item;
 	class Learning;
+	class ManiacBattleAnimation;
 	class Map;
 	class MapInfo;
 	class MoveCommand;

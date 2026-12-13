@@ -515,6 +515,20 @@ static TypedField<rpg::SaveSystem, int32_t> static_maniac_battle_origin(
 	0,
 	0
 );
+static TypedField<rpg::SaveSystem, bool> static_maniac_message_ignore_mouse(
+	&rpg::SaveSystem::maniac_message_ignore_mouse,
+	LSD_Reader::ChunkSaveSystem::maniac_message_ignore_mouse,
+	"maniac_message_ignore_mouse",
+	0,
+	0
+);
+static TypedField<rpg::SaveSystem, rpg::SaveSystem::ManiacAccess_Flags> static_maniac_access_flags(
+	&rpg::SaveSystem::maniac_access_flags,
+	LSD_Reader::ChunkSaveSystem::maniac_access_flags,
+	"maniac_access_flags",
+	0,
+	0
+);
 static TypedField<rpg::SaveSystem, int32_t> static_maniac_frameskip(
 	&rpg::SaveSystem::maniac_frameskip,
 	LSD_Reader::ChunkSaveSystem::maniac_frameskip,
@@ -543,17 +557,17 @@ static TypedField<rpg::SaveSystem, std::vector<uint8_t>> static_maniac_joypad_bi
 	0,
 	0
 );
-static TypedField<rpg::SaveSystem, int32_t> static_maniac_message_spacing_char(
-	&rpg::SaveSystem::maniac_message_spacing_char,
-	LSD_Reader::ChunkSaveSystem::maniac_message_spacing_char,
-	"maniac_message_spacing_char",
+static TypedField<rpg::SaveSystem, int32_t> static_maniac_message_letter_spacing(
+	&rpg::SaveSystem::maniac_message_letter_spacing,
+	LSD_Reader::ChunkSaveSystem::maniac_message_letter_spacing,
+	"maniac_message_letter_spacing",
 	0,
 	0
 );
-static TypedField<rpg::SaveSystem, int32_t> static_maniac_message_spacing_line(
-	&rpg::SaveSystem::maniac_message_spacing_line,
-	LSD_Reader::ChunkSaveSystem::maniac_message_spacing_line,
-	"maniac_message_spacing_line",
+static TypedField<rpg::SaveSystem, int32_t> static_maniac_message_line_spacing(
+	&rpg::SaveSystem::maniac_message_line_spacing,
+	LSD_Reader::ChunkSaveSystem::maniac_message_line_spacing,
+	"maniac_message_line_spacing",
 	0,
 	0
 );
@@ -632,12 +646,14 @@ Field<rpg::SaveSystem> const* Struct<rpg::SaveSystem>::fields[] = {
 	&static_maniac_message_hook_callback_user_variable,
 	&static_maniac_message_hook_callback_user_string_variable,
 	&static_maniac_battle_origin,
+	&static_maniac_message_ignore_mouse,
+	&static_maniac_access_flags,
 	&static_maniac_frameskip,
 	&static_maniac_picture_limit,
 	&static_maniac_options,
 	&static_maniac_joypad_bindings,
-	&static_maniac_message_spacing_char,
-	&static_maniac_message_spacing_line,
+	&static_maniac_message_letter_spacing,
+	&static_maniac_message_line_spacing,
 	NULL
 };
 

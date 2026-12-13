@@ -39,7 +39,7 @@ namespace rpg {
 		int32_t exp_base = 300;
 		int32_t exp_inflation = 300;
 		int32_t exp_correction = 0;
-		int32_t battler_animation = 0;
+		int32_t battler_animation = 1;
 		std::vector<Learning> skills;
 		std::vector<uint8_t> state_ranks;
 		std::vector<uint8_t> attribute_ranks;

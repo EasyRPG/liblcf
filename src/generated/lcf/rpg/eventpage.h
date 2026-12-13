@@ -165,7 +165,7 @@ namespace rpg {
 		int32_t character_direction = 2;
 		int32_t character_pattern = 1;
 		bool translucent = false;
-		int32_t move_type = 1;
+		int32_t move_type = 0;
 		int32_t move_frequency = 3;
 		int32_t trigger = 0;
 		int32_t layer = 0;

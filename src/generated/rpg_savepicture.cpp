@@ -72,6 +72,8 @@ std::ostream& operator<<(std::ostream& os, const SavePicture& obj) {
 		os << (i == 0 ? "[" : ", ") << obj.maniac_image_data[i];
 	}
 	os << "]";
+	os << ", maniac_spritesheet_loop_start="<< obj.maniac_spritesheet_loop_start;
+	os << ", maniac_spritesheet_loop_end="<< obj.maniac_spritesheet_loop_end;
 	os << ", maniac_finish_magnify_height="<< obj.maniac_finish_magnify_height;
 	os << "}";
 	return os;

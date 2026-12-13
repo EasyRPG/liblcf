@@ -26,7 +26,7 @@ namespace rpg {
 	class Encounter {
 	public:
 		int ID = 0;
-		int32_t troop_id = 0;
+		int32_t troop_id = 1;
 	};
 
 	inline bool operator==(const Encounter& l, const Encounter& r) {

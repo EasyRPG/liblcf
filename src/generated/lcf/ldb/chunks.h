@@ -987,7 +987,9 @@ namespace LDB_Reader {
 			/** States cleared on infliction by this state */
 			easyrpg_immune_states_size = 0xC8,
 			/** States cleared on infliction by this state */
-			easyrpg_immune_states = 0xC9
+			easyrpg_immune_states = 0xC9,
+			/** The turn counter of the state does not advance in battle */
+			maniac_no_battle_turn_elapse = 0x28
 		};
 	};
 	struct ChunkTerms {
@@ -1258,6 +1260,10 @@ namespace LDB_Reader {
 			maniac_exp_received_a = 0xA5,
 			/** Part 1 of skill learning message (skill_learned is part 2) */
 			maniac_skill_learned_a = 0xA6,
+			/** Name input: label of the done key (empty = built-in) */
+			maniac_name_input_done = 0xAB,
+			/** Name input pages: U+0001-separated pairs of page label and key characters (empty = built-in pages) */
+			maniac_name_input_pages = 0xAC,
 			/** Item number separator */
 			easyrpg_item_number_separator = 0xC8,
 			/** Skill cost separator */
@@ -1448,6 +1454,46 @@ namespace LDB_Reader {
 			invert_animations = 0x65,
 			/** When false the title is skipped and the game starts directly. In TestPlay mode skips directly to the Load scene. Added in RPG Maker 2003 v1.11 */
 			show_title = 0x6F,
+			/** Common event run by the title scene hooks; 0 = none */
+			maniac_title_hook_common_event_id = 0x79,
+			/** First variable of the title scene hook arguments and results */
+			maniac_title_hook_variable_id = 0x7A,
+			/** Title scene hooks to run (one flag per hook event) */
+			maniac_title_hook_flags = 0x7B,
+			/** Common event run by the save/load scene hooks; 0 = none */
+			maniac_file_hook_common_event_id = 0x7C,
+			/** First variable of the save/load scene hook arguments and results */
+			maniac_file_hook_variable_id = 0x7D,
+			/** Save/load scene hooks to run (one flag per hook event) */
+			maniac_file_hook_flags = 0x7E,
+			/** Default message font; empty = built-in font */
+			maniac_message_font_name = 0x80,
+			/** Default message font size in pixels (< 1 = 12) */
+			maniac_message_font_size = 0x81,
+			/** Default message window width in pixels (< 1 = 320) */
+			maniac_message_window_width = 0x82,
+			/** Default message window height in pixels (< 1 = 80) */
+			maniac_message_window_height = 0x83,
+			/** Default additional spacing between characters in pixels (< 0 = 0) */
+			maniac_message_letter_spacing = 0x84,
+			/** Default additional spacing between lines in pixels; line pitch = font size + this (< 0 = 4) */
+			maniac_message_line_spacing = 0x85,
+			/** Face x margin (left face at x, right face at window width - face width - x) */
+			maniac_message_face_x = 0x86,
+			/** Face y position in the message window */
+			maniac_message_face_y = 0x87,
+			/** Text x without a left face (< 0 = 8) */
+			maniac_message_text_x = 0x88,
+			/** Text y without a face (< 0 = 8) */
+			maniac_message_text_y = 0x89,
+			/** Text x with a left face (< 0 = face width + 2 * maniac_message_face_x) */
+			maniac_message_text_x_face = 0x8A,
+			/** Text y with a face (< 0 = 10) */
+			maniac_message_text_y_face = 0x8B,
+			/** Default face width in pixels (< 1 = 48) */
+			maniac_message_face_width = 0x8C,
+			/** Default face height in pixels (< 1 = 48) */
+			maniac_message_face_height = 0x8D,
 			/** Which EXP formula to use: 0=Default 1=2k 2=2k3 */
 			easyrpg_alternative_exp = 0xC8,
 			/** Available battle options where 0=Battle 1=AutoBattle 2=Escape 3=Win 4=Lose */

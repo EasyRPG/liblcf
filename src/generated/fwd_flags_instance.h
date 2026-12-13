@@ -11,8 +11,11 @@
 
 #include "ldb_trooppagecondition_flags.h"
 #include "ldb_terrain_special_flags.h"
+#include "ldb_system_maniac_title_hook_flags.h"
+#include "ldb_system_maniac_file_hook_flags.h"
 #include "lmu_eventpagecondition_flags.h"
 #include "lsd_savesystem_maniac_message_hook_flags.h"
+#include "lsd_savesystem_maniac_access_flags.h"
 #include "lsd_savepicture_flags.h"
 #include "lsd_saveeventexecframe_easyrpg_runtime_flags.h"
 #include "lsd_saveeventexecstate_easyrpg_runtime_flags.h"
@@ -23,8 +26,11 @@
 namespace lcf {
 template class Flags<rpg::TroopPageCondition::Flags>;
 template class Flags<rpg::Terrain::Flags>;
+template class Flags<rpg::System::ManiacTitleHook_Flags>;
+template class Flags<rpg::System::ManiacFileHook_Flags>;
 template class Flags<rpg::EventPageCondition::Flags>;
 template class Flags<rpg::SaveSystem::ManiacMessageHook_Flags>;
+template class Flags<rpg::SaveSystem::ManiacAccess_Flags>;
 template class Flags<rpg::SavePicture::Flags>;
 template class Flags<rpg::SaveEventExecFrame::EasyRpgFrameRuntime_Flags>;
 template class Flags<rpg::SaveEventExecState::EasyRpgStateRuntime_Flags>;

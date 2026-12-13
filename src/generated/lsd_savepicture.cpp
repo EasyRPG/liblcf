@@ -321,6 +321,20 @@ static TypedField<rpg::SavePicture, std::vector<uint8_t>> static_maniac_image_da
 	0,
 	0
 );
+static TypedField<rpg::SavePicture, int32_t> static_maniac_spritesheet_loop_start(
+	&rpg::SavePicture::maniac_spritesheet_loop_start,
+	LSD_Reader::ChunkSavePicture::maniac_spritesheet_loop_start,
+	"maniac_spritesheet_loop_start",
+	0,
+	0
+);
+static TypedField<rpg::SavePicture, int32_t> static_maniac_spritesheet_loop_end(
+	&rpg::SavePicture::maniac_spritesheet_loop_end,
+	LSD_Reader::ChunkSavePicture::maniac_spritesheet_loop_end,
+	"maniac_spritesheet_loop_end",
+	0,
+	0
+);
 static TypedField<rpg::SavePicture, int32_t> static_maniac_finish_magnify_height(
 	&rpg::SavePicture::maniac_finish_magnify_height,
 	LSD_Reader::ChunkSavePicture::maniac_finish_magnify_height,
@@ -375,6 +389,8 @@ Field<rpg::SavePicture> const* Struct<rpg::SavePicture>::fields[] = {
 	&static_easyrpg_type,
 	&static_maniac_current_magnify_height,
 	&static_maniac_image_data,
+	&static_maniac_spritesheet_loop_start,
+	&static_maniac_spritesheet_loop_end,
 	&static_maniac_finish_magnify_height,
 	NULL
 };

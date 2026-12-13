@@ -327,6 +327,13 @@ static TypedField<rpg::State, DBBitArray> static_easyrpg_immune_states(
 	0,
 	0
 );
+static TypedField<rpg::State, bool> static_maniac_no_battle_turn_elapse(
+	&rpg::State::maniac_no_battle_turn_elapse,
+	LDB_Reader::ChunkState::maniac_no_battle_turn_elapse,
+	"maniac_no_battle_turn_elapse",
+	0,
+	0
+);
 
 
 template <>
@@ -375,6 +382,7 @@ Field<rpg::State> const* Struct<rpg::State>::fields[] = {
 	&static_sp_change_map_val,
 	&static_size_easyrpg_immune_states,
 	&static_easyrpg_immune_states,
+	&static_maniac_no_battle_turn_elapse,
 	NULL
 };
 

@@ -951,6 +951,20 @@ static TypedField<rpg::Terms, DBString> static_maniac_skill_learned_a(
 	0,
 	0
 );
+static TypedField<rpg::Terms, DBString> static_maniac_name_input_done(
+	&rpg::Terms::maniac_name_input_done,
+	LDB_Reader::ChunkTerms::maniac_name_input_done,
+	"maniac_name_input_done",
+	0,
+	0
+);
+static TypedField<rpg::Terms, DBString> static_maniac_name_input_pages(
+	&rpg::Terms::maniac_name_input_pages,
+	LDB_Reader::ChunkTerms::maniac_name_input_pages,
+	"maniac_name_input_pages",
+	0,
+	0
+);
 static TypedField<rpg::Terms, DBString> static_easyrpg_item_number_separator(
 	&rpg::Terms::easyrpg_item_number_separator,
 	LDB_Reader::ChunkTerms::easyrpg_item_number_separator,
@@ -1228,6 +1242,8 @@ Field<rpg::Terms> const* Struct<rpg::Terms>::fields[] = {
 	&static_maniac_level_up_c,
 	&static_maniac_exp_received_a,
 	&static_maniac_skill_learned_a,
+	&static_maniac_name_input_done,
+	&static_maniac_name_input_pages,
 	&static_easyrpg_item_number_separator,
 	&static_easyrpg_skill_cost_separator,
 	&static_easyrpg_equipment_arrow,

@@ -64,6 +64,7 @@ std::ostream& operator<<(std::ostream& os, const State& obj) {
 		os << (i == 0 ? "[" : ", ") << obj.easyrpg_immune_states[i];
 	}
 	os << "]";
+	os << ", maniac_no_battle_turn_elapse="<< obj.maniac_no_battle_turn_elapse;
 	os << "}";
 	return os;
 }
