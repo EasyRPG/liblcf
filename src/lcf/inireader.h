@@ -33,6 +33,7 @@
 #define LCF_INIREADER_H
 
 #include <unordered_map>
+#include <unordered_set>
 #include <string>
 #include <string_view>
 
@@ -82,9 +83,13 @@ public:
 	// Return true if a value exists with the given section and field names.
 	bool HasValue(std::string_view section, std::string_view name) const;
 
+	// Return true if the given section has at least one value.
+	bool HasSection(std::string_view section) const;
+
 private:
 	int _error;
 	std::unordered_map<std::string, std::string> _values;
+	std::unordered_set<std::string> _sections;
 	static std::string MakeKey(std::string_view section, std::string_view name);
 	static int ValueHandler(void* user, const char* section, const char* name, const char* value);
 };

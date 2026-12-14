@@ -161,6 +161,14 @@ bool INIReader::HasValue(std::string_view section, std::string_view name) const
 	return _values.find(key) != _values.end();
 }
 
+bool INIReader::HasSection(std::string_view section) const
+{
+	std::string key(section);
+	// Convert to lower case to make section lookups case-insensitive
+	std::transform(key.begin(), key.end(), key.begin(), ::tolower);
+	return _sections.find(key) != _sections.end();
+}
+
 std::string INIReader::MakeKey(std::string_view section, std::string_view name)
 {
 	std::string key = std::string(section) + "=" + std::string(name);
@@ -174,6 +182,9 @@ int INIReader::ValueHandler(void* user, const char* section, const char* name,
 {
 	INIReader* reader = static_cast<INIReader*>(user);
 	std::string key = MakeKey(section, name);
+
+	// The key is "section=name" in lower case
+	reader->_sections.emplace(key.substr(0, strlen(section)));
 
 	auto [it, inserted] = reader->_values.try_emplace(key, value);
 
