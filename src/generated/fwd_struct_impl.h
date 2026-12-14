@@ -143,6 +143,11 @@ template <>
 Field<rpg::Learning> const* Struct<rpg::Learning>::fields[];
 
 template <>
+const char* const Struct<rpg::ManiacBattleAnimation>::name;
+template <>
+Field<rpg::ManiacBattleAnimation> const* Struct<rpg::ManiacBattleAnimation>::fields[];
+
+template <>
 const char* const Struct<rpg::Map>::name;
 template <>
 Field<rpg::Map> const* Struct<rpg::Map>::fields[];

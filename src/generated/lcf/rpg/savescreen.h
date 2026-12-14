@@ -14,6 +14,8 @@
 
 // Headers
 #include <stdint.h>
+#include <vector>
+#include "lcf/rpg/maniacbattleanimation.h"
 #include "lcf/context.h"
 #include <ostream>
 #include <type_traits>
@@ -55,6 +57,15 @@ namespace rpg {
 		bool battleanim_global = false;
 		int32_t weather = 0;
 		int32_t weather_strength = 0;
+		std::vector<ManiacBattleAnimation> maniac_battle_animations;
+		double maniac_zoom_current_x = 0.0;
+		double maniac_zoom_finish_x = 0.0;
+		double maniac_zoom_current_y = 0.0;
+		double maniac_zoom_finish_y = 0.0;
+		double maniac_zoom_current_magnify = 0.0;
+		double maniac_zoom_finish_magnify = 0.0;
+		int32_t maniac_zoom_time_left = 0;
+		int32_t maniac_zoom_layer = 0;
 	};
 
 	inline bool operator==(const SaveScreen& l, const SaveScreen& r) {
@@ -87,7 +98,16 @@ namespace rpg {
 		&& l.battleanim_active == r.battleanim_active
 		&& l.battleanim_global == r.battleanim_global
 		&& l.weather == r.weather
-		&& l.weather_strength == r.weather_strength;
+		&& l.weather_strength == r.weather_strength
+		&& l.maniac_battle_animations == r.maniac_battle_animations
+		&& l.maniac_zoom_current_x == r.maniac_zoom_current_x
+		&& l.maniac_zoom_finish_x == r.maniac_zoom_finish_x
+		&& l.maniac_zoom_current_y == r.maniac_zoom_current_y
+		&& l.maniac_zoom_finish_y == r.maniac_zoom_finish_y
+		&& l.maniac_zoom_current_magnify == r.maniac_zoom_current_magnify
+		&& l.maniac_zoom_finish_magnify == r.maniac_zoom_finish_magnify
+		&& l.maniac_zoom_time_left == r.maniac_zoom_time_left
+		&& l.maniac_zoom_layer == r.maniac_zoom_layer;
 	}
 
 	inline bool operator!=(const SaveScreen& l, const SaveScreen& r) {
@@ -98,6 +118,10 @@ namespace rpg {
 
 	template <typename F, typename ParentCtx = Context<void,void>>
 	void ForEachString(SaveScreen& obj, const F& f, const ParentCtx* parent_ctx = nullptr) {
+		for (int i = 0; i < static_cast<int>(obj.maniac_battle_animations.size()); ++i) {
+			const auto ctx31 = Context<SaveScreen, ParentCtx>{ "maniac_battle_animations", i, &obj, parent_ctx };
+			ForEachString(obj.maniac_battle_animations[i], f, &ctx31);
+		}
 		(void)obj;
 		(void)f;
 		(void)parent_ctx;

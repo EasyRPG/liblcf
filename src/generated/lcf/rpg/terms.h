@@ -162,6 +162,8 @@ namespace rpg {
 		DBString maniac_level_up_c;
 		DBString maniac_exp_received_a;
 		DBString maniac_skill_learned_a;
+		DBString maniac_name_input_done;
+		DBString maniac_name_input_pages;
 		DBString easyrpg_item_number_separator = DBString(kDefaultTerm);
 		DBString easyrpg_skill_cost_separator = DBString(kDefaultTerm);
 		DBString easyrpg_equipment_arrow = DBString(kDefaultTerm);
@@ -318,6 +320,8 @@ namespace rpg {
 		&& l.maniac_level_up_c == r.maniac_level_up_c
 		&& l.maniac_exp_received_a == r.maniac_exp_received_a
 		&& l.maniac_skill_learned_a == r.maniac_skill_learned_a
+		&& l.maniac_name_input_done == r.maniac_name_input_done
+		&& l.maniac_name_input_pages == r.maniac_name_input_pages
 		&& l.easyrpg_item_number_separator == r.easyrpg_item_number_separator
 		&& l.easyrpg_skill_cost_separator == r.easyrpg_skill_cost_separator
 		&& l.easyrpg_equipment_arrow == r.easyrpg_equipment_arrow
@@ -614,46 +618,50 @@ namespace rpg {
 		f(obj.maniac_exp_received_a, ctx132);
 		const auto ctx133 = Context<Terms, ParentCtx>{ "maniac_skill_learned_a", -1, &obj, parent_ctx };
 		f(obj.maniac_skill_learned_a, ctx133);
-		const auto ctx134 = Context<Terms, ParentCtx>{ "easyrpg_item_number_separator", -1, &obj, parent_ctx };
-		f(obj.easyrpg_item_number_separator, ctx134);
-		const auto ctx135 = Context<Terms, ParentCtx>{ "easyrpg_skill_cost_separator", -1, &obj, parent_ctx };
-		f(obj.easyrpg_skill_cost_separator, ctx135);
-		const auto ctx136 = Context<Terms, ParentCtx>{ "easyrpg_equipment_arrow", -1, &obj, parent_ctx };
-		f(obj.easyrpg_equipment_arrow, ctx136);
-		const auto ctx137 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_name", -1, &obj, parent_ctx };
-		f(obj.easyrpg_status_scene_name, ctx137);
-		const auto ctx138 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_class", -1, &obj, parent_ctx };
-		f(obj.easyrpg_status_scene_class, ctx138);
-		const auto ctx139 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_title", -1, &obj, parent_ctx };
-		f(obj.easyrpg_status_scene_title, ctx139);
-		const auto ctx140 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_condition", -1, &obj, parent_ctx };
-		f(obj.easyrpg_status_scene_condition, ctx140);
-		const auto ctx141 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_front", -1, &obj, parent_ctx };
-		f(obj.easyrpg_status_scene_front, ctx141);
-		const auto ctx142 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_back", -1, &obj, parent_ctx };
-		f(obj.easyrpg_status_scene_back, ctx142);
-		const auto ctx143 = Context<Terms, ParentCtx>{ "easyrpg_order_scene_confirm", -1, &obj, parent_ctx };
-		f(obj.easyrpg_order_scene_confirm, ctx143);
-		const auto ctx144 = Context<Terms, ParentCtx>{ "easyrpg_order_scene_redo", -1, &obj, parent_ctx };
-		f(obj.easyrpg_order_scene_redo, ctx144);
-		const auto ctx145 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_double_attack", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_double_attack, ctx145);
-		const auto ctx146 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_defend", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_defend, ctx146);
-		const auto ctx147 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_observe", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_observe, ctx147);
-		const auto ctx148 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_charge", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_charge, ctx148);
-		const auto ctx149 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_selfdestruct", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_selfdestruct, ctx149);
-		const auto ctx150 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_escape", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_escape, ctx150);
-		const auto ctx151 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_special_combat_back", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_special_combat_back, ctx151);
-		const auto ctx152 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_skill", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_skill, ctx152);
-		const auto ctx153 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_item", -1, &obj, parent_ctx };
-		f(obj.easyrpg_battle2k3_item, ctx153);
+		const auto ctx134 = Context<Terms, ParentCtx>{ "maniac_name_input_done", -1, &obj, parent_ctx };
+		f(obj.maniac_name_input_done, ctx134);
+		const auto ctx135 = Context<Terms, ParentCtx>{ "maniac_name_input_pages", -1, &obj, parent_ctx };
+		f(obj.maniac_name_input_pages, ctx135);
+		const auto ctx136 = Context<Terms, ParentCtx>{ "easyrpg_item_number_separator", -1, &obj, parent_ctx };
+		f(obj.easyrpg_item_number_separator, ctx136);
+		const auto ctx137 = Context<Terms, ParentCtx>{ "easyrpg_skill_cost_separator", -1, &obj, parent_ctx };
+		f(obj.easyrpg_skill_cost_separator, ctx137);
+		const auto ctx138 = Context<Terms, ParentCtx>{ "easyrpg_equipment_arrow", -1, &obj, parent_ctx };
+		f(obj.easyrpg_equipment_arrow, ctx138);
+		const auto ctx139 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_name", -1, &obj, parent_ctx };
+		f(obj.easyrpg_status_scene_name, ctx139);
+		const auto ctx140 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_class", -1, &obj, parent_ctx };
+		f(obj.easyrpg_status_scene_class, ctx140);
+		const auto ctx141 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_title", -1, &obj, parent_ctx };
+		f(obj.easyrpg_status_scene_title, ctx141);
+		const auto ctx142 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_condition", -1, &obj, parent_ctx };
+		f(obj.easyrpg_status_scene_condition, ctx142);
+		const auto ctx143 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_front", -1, &obj, parent_ctx };
+		f(obj.easyrpg_status_scene_front, ctx143);
+		const auto ctx144 = Context<Terms, ParentCtx>{ "easyrpg_status_scene_back", -1, &obj, parent_ctx };
+		f(obj.easyrpg_status_scene_back, ctx144);
+		const auto ctx145 = Context<Terms, ParentCtx>{ "easyrpg_order_scene_confirm", -1, &obj, parent_ctx };
+		f(obj.easyrpg_order_scene_confirm, ctx145);
+		const auto ctx146 = Context<Terms, ParentCtx>{ "easyrpg_order_scene_redo", -1, &obj, parent_ctx };
+		f(obj.easyrpg_order_scene_redo, ctx146);
+		const auto ctx147 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_double_attack", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_double_attack, ctx147);
+		const auto ctx148 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_defend", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_defend, ctx148);
+		const auto ctx149 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_observe", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_observe, ctx149);
+		const auto ctx150 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_charge", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_charge, ctx150);
+		const auto ctx151 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_selfdestruct", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_selfdestruct, ctx151);
+		const auto ctx152 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_escape", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_escape, ctx152);
+		const auto ctx153 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_special_combat_back", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_special_combat_back, ctx153);
+		const auto ctx154 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_skill", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_skill, ctx154);
+		const auto ctx155 = Context<Terms, ParentCtx>{ "easyrpg_battle2k3_item", -1, &obj, parent_ctx };
+		f(obj.easyrpg_battle2k3_item, ctx155);
 		(void)obj;
 		(void)f;
 		(void)parent_ctx;

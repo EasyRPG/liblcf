@@ -165,6 +165,8 @@ namespace rpg {
 		int32_t easyrpg_type = 0;
 		double maniac_current_magnify_height = 100.0;
 		std::vector<uint8_t> maniac_image_data;
+		int32_t maniac_spritesheet_loop_start = 0;
+		int32_t maniac_spritesheet_loop_end = 0;
 		int32_t maniac_finish_magnify_height = 100;
 	};
 	inline std::ostream& operator<<(std::ostream& os, SavePicture::Effect code) {
@@ -242,6 +244,8 @@ namespace rpg {
 		&& l.easyrpg_type == r.easyrpg_type
 		&& l.maniac_current_magnify_height == r.maniac_current_magnify_height
 		&& l.maniac_image_data == r.maniac_image_data
+		&& l.maniac_spritesheet_loop_start == r.maniac_spritesheet_loop_start
+		&& l.maniac_spritesheet_loop_end == r.maniac_spritesheet_loop_end
 		&& l.maniac_finish_magnify_height == r.maniac_finish_magnify_height;
 	}
 

@@ -193,7 +193,13 @@ namespace rpg {
 			Maniac_AddMoveRoute = 3027,
 			Maniac_EditTile = 3028,
 			Maniac_ControlTextProcessing = 3029,
-			Maniac_Zoom = 3032
+			Maniac_ExecuteScript = 3030,
+			Maniac_ExecuteScript_2 = 3031,
+			Maniac_Zoom = 3032,
+			Maniac_ControlConsole = 3033,
+			Maniac_ControlSelfVariable = 3036,
+			Maniac_ControlEnemies = 3037,
+			Maniac_ControlMediaOption = 3038
 		};
 		static constexpr auto kCodeTags = lcf::EnumTags{
 			Code::END, "END",
@@ -360,7 +366,13 @@ namespace rpg {
 			Code::Maniac_AddMoveRoute, "Maniac_AddMoveRoute",
 			Code::Maniac_EditTile, "Maniac_EditTile",
 			Code::Maniac_ControlTextProcessing, "Maniac_ControlTextProcessing",
-			Code::Maniac_Zoom, "Maniac_Zoom"
+			Code::Maniac_ExecuteScript, "Maniac_ExecuteScript",
+			Code::Maniac_ExecuteScript_2, "Maniac_ExecuteScript_2",
+			Code::Maniac_Zoom, "Maniac_Zoom",
+			Code::Maniac_ControlConsole, "Maniac_ControlConsole",
+			Code::Maniac_ControlSelfVariable, "Maniac_ControlSelfVariable",
+			Code::Maniac_ControlEnemies, "Maniac_ControlEnemies",
+			Code::Maniac_ControlMediaOption, "Maniac_ControlMediaOption"
 		};
 
 		int32_t code = 0;

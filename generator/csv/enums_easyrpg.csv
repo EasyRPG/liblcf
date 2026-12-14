@@ -37,7 +37,13 @@ EventCommand,Code,Maniac_WritePicture,3026
 EventCommand,Code,Maniac_AddMoveRoute,3027
 EventCommand,Code,Maniac_EditTile,3028
 EventCommand,Code,Maniac_ControlTextProcessing,3029
+EventCommand,Code,Maniac_ExecuteScript,3030
+EventCommand,Code,Maniac_ExecuteScript_2,3031
 EventCommand,Code,Maniac_Zoom,3032
+EventCommand,Code,Maniac_ControlConsole,3033
+EventCommand,Code,Maniac_ControlSelfVariable,3036
+EventCommand,Code,Maniac_ControlEnemies,3037
+EventCommand,Code,Maniac_ControlMediaOption,3038
 EventPage,ManiacEventInfo,action,0
 EventPage,ManiacEventInfo,touched,1
 EventPage,ManiacEventInfo,collision,2

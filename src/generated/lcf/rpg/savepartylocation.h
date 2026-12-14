@@ -71,8 +71,8 @@ namespace rpg {
 		bool encounter_calling = false;
 		int32_t map_save_count = 0;
 		int32_t database_save_count = 0;
-		double maniac_horizontal_pan_speed = 0.0;
-		double maniac_vertical_pan_speed = 0.0;
+		double maniac_horizontal_pan_speed = 16.0;
+		double maniac_vertical_pan_speed = 16.0;
 	};
 	inline std::ostream& operator<<(std::ostream& os, SavePartyLocation::VehicleType code) {
 		os << static_cast<std::underlying_type_t<decltype(code)>>(code);

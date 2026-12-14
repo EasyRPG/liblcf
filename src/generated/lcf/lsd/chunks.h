@@ -160,23 +160,23 @@ namespace LSD_Reader {
 			save_count = 0x83,
 			/**  */
 			save_slot = 0x84,
-			/** ATB mode of RPG 2003 battle system. */
+			/** ATB mode of RPG 2003 battle system. 2k3e sets this to 1, otherwise 0 */
 			atb_mode = 0x8C,
 			/** rpg::Strings */
 			maniac_strings = 0x24,
-			/** Width of the message window in pixels */
+			/** Width of the message window in pixels; < 1 = System default */
 			maniac_message_window_width = 0x2D,
-			/** Height of the message window in pixels */
+			/** Height of the message window in pixels; < 1 = System default */
 			maniac_message_window_height = 0x2E,
 			/** Font to use in the message window */
 			maniac_message_font_name = 0x2F,
-			/** Size of the font in the message window */
+			/** Size of the font in the message window; < 1 = System default */
 			maniac_message_font_size = 0x30,
 			/** Situations when to invoke the callbacks */
 			maniac_message_hook_flags = 0x32,
-			/** Face Graphic Width in pixels */
+			/** Face Graphic Width in pixels; < 1 = System default (48) */
 			maniac_message_face_width = 0x40,
-			/** Face Graphic Height in pixels */
+			/** Face Graphic Height in pixels; < 1 = System default (48) */
 			maniac_message_face_height = 0x41,
 			/** Common Event to call for a hook */
 			maniac_message_hook_common_event_id = 0x42,
@@ -190,6 +190,10 @@ namespace LSD_Reader {
 			maniac_message_hook_callback_user_string_variable = 0x46,
 			/** Position of the Battle Screen */
 			maniac_battle_origin = 0x85,
+			/** Mouse buttons do not advance messages */
+			maniac_message_ignore_mouse = 0x86,
+			/** Features disabled by Change Save Access / Change Main Menu Access */
+			maniac_access_flags = 0x87,
 			/** FatalMix Frameskip (0=None, 1=1/5, 2=1/3, 3=1/2) */
 			maniac_frameskip = 0x88,
 			/** FatalMix Picture Limit */
@@ -198,10 +202,10 @@ namespace LSD_Reader {
 			maniac_options = 0x8A,
 			/** JoyLeft, JoyRight, JoyUp, JoyDown, Joy1, ... Joy12 */
 			maniac_joypad_bindings = 0x8B,
-			/** Additional spacing between characters in the message window (Editor value - 1) */
-			maniac_message_spacing_char = 0x8E,
-			/** Additional spacing between lines in the message window (Editor value - 1) */
-			maniac_message_spacing_line = 0x8F
+			/** Additional spacing between characters in the message window (Editor value - 1); < 0 = System default (0) */
+			maniac_message_letter_spacing = 0x8E,
+			/** Additional spacing between lines in the message window (Editor value - 1); < 0 = System default (4) */
+			maniac_message_line_spacing = 0x8F
 		};
 	};
 	struct ChunkSaveScreen {
@@ -265,7 +269,25 @@ namespace LSD_Reader {
 			/** int */
 			weather = 0x30,
 			/** int */
-			weather_strength = 0x31
+			weather_strength = 0x31,
+			/** Map battle animations. Maniacs 211010+: replaces battleanim_* (0x2B-0x2F), which are no longer read or written */
+			maniac_battle_animations = 0x32,
+			/** Zoom: current centre x in pixels */
+			maniac_zoom_current_x = 0x33,
+			/** Zoom: target centre x in pixels */
+			maniac_zoom_finish_x = 0x34,
+			/** Zoom: current centre y in pixels */
+			maniac_zoom_current_y = 0x35,
+			/** Zoom: target centre y in pixels */
+			maniac_zoom_finish_y = 0x36,
+			/** Zoom: current magnification in percent */
+			maniac_zoom_current_magnify = 0x37,
+			/** Zoom: target magnification in percent */
+			maniac_zoom_finish_magnify = 0x38,
+			/** Zoom: remaining transition frames */
+			maniac_zoom_time_left = 0x39,
+			/** Zoom: drawing layer the zoom applies to */
+			maniac_zoom_layer = 0x3A
 		};
 	};
 	struct ChunkSavePicture {
@@ -356,6 +378,10 @@ namespace LSD_Reader {
 			maniac_current_magnify_height = 0x0A,
 			/** Deflate compressed image data of a picture modified with EditPicture command */
 			maniac_image_data = 0x1C,
+			/** First spritesheet frame of a range animation (0-based) */
+			maniac_spritesheet_loop_start = 0x1D,
+			/** Last spritesheet frame of a range animation (0-based) */
+			maniac_spritesheet_loop_end = 0x1E,
 			/** Final zoom level to animate picture to (y direction). */
 			maniac_finish_magnify_height = 0x24
 		};
@@ -448,6 +474,8 @@ namespace LSD_Reader {
 			easyrpg_clone_event_id = 0xCB,
 			/** Runtime changes to the engine config */
 			easyrpg_runtime_flags = 0xCC,
+			/** Name of the cloned event */
+			easyrpg_clone_event_name = 0xCD,
 			/**  */
 			boarding = 0x65,
 			/**  */
@@ -574,6 +602,8 @@ namespace LSD_Reader {
 			easyrpg_clone_event_id = 0xCB,
 			/** Runtime changes to the engine config */
 			easyrpg_runtime_flags = 0xCC,
+			/** Name of the cloned event */
+			easyrpg_clone_event_name = 0xCD,
 			/** Which vehicle */
 			vehicle = 0x65,
 			/** From 0 to 255 - In flying vehicles; remaining distance to ascend */
@@ -885,7 +915,9 @@ namespace LSD_Reader {
 			/** The original event id of a cloned event */
 			easyrpg_clone_event_id = 0xCB,
 			/** Runtime changes to the engine config */
-			easyrpg_runtime_flags = 0xCC
+			easyrpg_runtime_flags = 0xCC,
+			/** Name of the cloned event */
+			easyrpg_clone_event_name = 0xCD
 		};
 	};
 	struct ChunkSaveMapEvent {
@@ -976,6 +1008,8 @@ namespace LSD_Reader {
 			easyrpg_clone_event_id = 0xCB,
 			/** Runtime changes to the engine config */
 			easyrpg_runtime_flags = 0xCC,
+			/** Name of the cloned event */
+			easyrpg_clone_event_name = 0xCD,
 			/** If true; this event is waiting for foreground execution. */
 			waiting_execution = 0x65,
 			/** Index of custom move route */
@@ -1112,6 +1146,26 @@ namespace LSD_Reader {
 			line_spacing = 0x07,
 			/** Various text settings */
 			flags = 0x08
+		};
+	};
+	struct ChunkManiacBattleAnimation {
+		enum Index {
+			/** Battle animation shown in this slot */
+			animation_id = 0x01,
+			/** Target Event ID */
+			target = 0x02,
+			/** Current frame */
+			frame = 0x03,
+			/** Position mode (target or coordinates) */
+			position_mode = 0x04,
+			/** Animation is running */
+			active = 0x05,
+			/** X coordinate (coordinate position mode) */
+			x = 0x06,
+			/** Y coordinate (coordinate position mode) */
+			y = 0x07,
+			/** Keep the animation graphics loaded when the slot ends */
+			keep = 0x08
 		};
 	};
 }

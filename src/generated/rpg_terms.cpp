@@ -150,6 +150,8 @@ std::ostream& operator<<(std::ostream& os, const Terms& obj) {
 	os << ", maniac_level_up_c="<< obj.maniac_level_up_c;
 	os << ", maniac_exp_received_a="<< obj.maniac_exp_received_a;
 	os << ", maniac_skill_learned_a="<< obj.maniac_skill_learned_a;
+	os << ", maniac_name_input_done="<< obj.maniac_name_input_done;
+	os << ", maniac_name_input_pages="<< obj.maniac_name_input_pages;
 	os << ", easyrpg_item_number_separator="<< obj.easyrpg_item_number_separator;
 	os << ", easyrpg_skill_cost_separator="<< obj.easyrpg_skill_cost_separator;
 	os << ", easyrpg_equipment_arrow="<< obj.easyrpg_equipment_arrow;

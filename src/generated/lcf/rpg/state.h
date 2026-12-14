@@ -95,7 +95,7 @@ namespace rpg {
 		bool avoid_attacks = false;
 		bool reflect_magic = false;
 		bool cursed = false;
-		int32_t battler_animation_id = 100;
+		int32_t battler_animation_id = 6;
 		bool restrict_skill = false;
 		int32_t restrict_skill_level = 0;
 		bool restrict_magic = false;
@@ -116,6 +116,7 @@ namespace rpg {
 		int32_t sp_change_map_steps = 0;
 		int32_t sp_change_map_val = 0;
 		DBBitArray easyrpg_immune_states;
+		bool maniac_no_battle_turn_elapse = false;
 	};
 	inline std::ostream& operator<<(std::ostream& os, State::Persistence code) {
 		os << static_cast<std::underlying_type_t<decltype(code)>>(code);
@@ -177,7 +178,8 @@ namespace rpg {
 		&& l.sp_change_val == r.sp_change_val
 		&& l.sp_change_map_steps == r.sp_change_map_steps
 		&& l.sp_change_map_val == r.sp_change_map_val
-		&& l.easyrpg_immune_states == r.easyrpg_immune_states;
+		&& l.easyrpg_immune_states == r.easyrpg_immune_states
+		&& l.maniac_no_battle_turn_elapse == r.maniac_no_battle_turn_elapse;
 	}
 
 	inline bool operator!=(const State& l, const State& r) {

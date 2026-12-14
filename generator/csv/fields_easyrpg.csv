@@ -13,11 +13,22 @@ SaveEventExecState,easyrpg_active,f,Boolean,0xC9,False,0,0,When true state of an
 SaveEventExecState,easyrpg_string,f,DBString,0xCA,,0,0,Preserved string data of an event
 SaveEventExecState,easyrpg_parameters,f,Vector<Int32>,0xCB,,0,0,Preserved int parameter of an event
 SaveEventExecState,easyrpg_runtime_flags,f,EasyRpgStateRuntime_Flags,0xCC,0,0,0,Runtime changes to the engine config
+SaveScreen,maniac_battle_animations,f,Array<ManiacBattleAnimation>,0x32,,0,0,"Map battle animations. Maniacs 211010+: replaces battleanim_* (0x2B-0x2F), which are no longer read or written"
+SaveScreen,maniac_zoom_current_x,f,Double,0x33,0.0,0,0,Zoom: current centre x in pixels
+SaveScreen,maniac_zoom_finish_x,f,Double,0x34,0.0,0,0,Zoom: target centre x in pixels
+SaveScreen,maniac_zoom_current_y,f,Double,0x35,0.0,0,0,Zoom: current centre y in pixels
+SaveScreen,maniac_zoom_finish_y,f,Double,0x36,0.0,0,0,Zoom: target centre y in pixels
+SaveScreen,maniac_zoom_current_magnify,f,Double,0x37,0.0,0,0,Zoom: current magnification in percent
+SaveScreen,maniac_zoom_finish_magnify,f,Double,0x38,0.0,0,0,Zoom: target magnification in percent
+SaveScreen,maniac_zoom_time_left,f,Int32,0x39,0,0,0,Zoom: remaining transition frames
+SaveScreen,maniac_zoom_layer,f,Int32,0x3A,0,0,0,Zoom: drawing layer the zoom applies to
 SavePicture,easyrpg_flip,f,Enum<EasyRpgFlip>,0xC8,0,0,1,How to flip the picture
 SavePicture,easyrpg_blend_mode,f,Int32,0xC9,0,0,1,Blend mode to use for blit. See Bitmap::BlendMode
 SavePicture,easyrpg_type,f,Enum<EasyRpgPictureType>,0xCA,0,0,1,Type of this picture
 SavePicture,maniac_current_magnify_height,f,Double,0x0A,100.0,0,0,Current zoom level of picture (y direction).
 SavePicture,maniac_image_data,f,Vector<UInt8>,0x1C,,0,0,Deflate compressed image data of a picture modified with EditPicture command
+SavePicture,maniac_spritesheet_loop_start,f,Int32,0x1D,0,0,0,First spritesheet frame of a range animation (0-based)
+SavePicture,maniac_spritesheet_loop_end,f,Int32,0x1E,0,0,0,Last spritesheet frame of a range animation (0-based)
 SavePicture,maniac_finish_magnify_height,f,Int32,0x24,100,0,0,Final zoom level to animate picture to (y direction).
 SaveEasyRpgWindow,texts,f,Array<SaveEasyRpgText>,0x01,,0,0,Texts to render
 SaveEasyRpgWindow,width,f,Int32,0x02,0,0,0,Window width (px)
@@ -33,33 +44,44 @@ SaveEasyRpgText,font_size,f,Int32,0x05,12,0,0,Font size
 SaveEasyRpgText,letter_spacing,f,Int32,0x06,0,0,0,Additional spacing between letters
 SaveEasyRpgText,line_spacing,f,Int32,0x07,4,0,0,Additional spacing between lines
 SaveEasyRpgText,flags,f,SaveEasyRpgText_Flags,0x08,3,0,0,Various text settings
+ManiacBattleAnimation,animation_id,f,Ref<Animation>,0x01,0,0,0,Battle animation shown in this slot
+ManiacBattleAnimation,target,f,Int32,0x02,0,0,0,Target Event ID
+ManiacBattleAnimation,frame,f,Int32,0x03,0,0,0,Current frame
+ManiacBattleAnimation,position_mode,f,Int32,0x04,0,0,0,Position mode (target or coordinates)
+ManiacBattleAnimation,active,f,Boolean,0x05,False,0,0,Animation is running
+ManiacBattleAnimation,x,f,Int32,0x06,0,0,0,X coordinate (coordinate position mode)
+ManiacBattleAnimation,y,f,Int32,0x07,0,0,0,Y coordinate (coordinate position mode)
+ManiacBattleAnimation,keep,f,Boolean,0x08,False,0,0,Keep the animation graphics loaded when the slot ends
 SaveMapEventBase,easyrpg_move_failure_count,f,Int32,0xC9,0,0,0,Tracks how often the current move operation in a move route failed
 SaveMapEventBase,easyrpg_clone_map_id,f,UInt32,0xCA,0,0,0,The original map id of a cloned event
 SaveMapEventBase,easyrpg_clone_event_id,f,UInt32,0xCB,0,0,0,The original event id of a cloned event
 SaveMapEventBase,easyrpg_runtime_flags,f,EasyRpgEventRuntime_Flags,0xCC,0,0,0,Runtime changes to the engine config
-SavePartyLocation,maniac_horizontal_pan_speed,f,Double,0x8D,0,0,0,horizontal speed in the scrolls of the screen
-SavePartyLocation,maniac_vertical_pan_speed,f,Double,0x8E,0,0,0,vertical speed in the scrolls of the screen
+SaveMapEventBase,easyrpg_clone_event_name,f,DBString,0xCD,,0,0,Name of the cloned event
+SavePartyLocation,maniac_horizontal_pan_speed,f,Double,0x8D,16.0,0,0,horizontal speed in the scrolls of the screen
+SavePartyLocation,maniac_vertical_pan_speed,f,Double,0x8E,16.0,0,0,vertical speed in the scrolls of the screen
 SaveSystem,maniac_strings,f,Vector<DBString>,0x24,,0,0,rpg::Strings
-SaveSystem,maniac_message_window_width,f,Int32,0x2D,0,0,0,Width of the message window in pixels
-SaveSystem,maniac_message_window_height,f,Int32,0x2E,0,0,0,Height of the message window in pixels
+SaveSystem,maniac_message_window_width,f,Int32,0x2D,-1,0,0,Width of the message window in pixels; < 1 = System default
+SaveSystem,maniac_message_window_height,f,Int32,0x2E,-1,0,0,Height of the message window in pixels; < 1 = System default
 SaveSystem,maniac_message_font_name,f,DBString,0x2F,,0,0,Font to use in the message window
-SaveSystem,maniac_message_font_size,f,Int32,0x30,0,0,0,Size of the font in the message window
+SaveSystem,maniac_message_font_size,f,Int32,0x30,-1,0,0,Size of the font in the message window; < 1 = System default
 SaveSystem,maniac_message_hook_flags,f,ManiacMessageHook_Flags,0x32,0,0,0,Situations when to invoke the callbacks
-SaveSystem,maniac_message_face_width,f,Int32,0x40,48,0,0,Face Graphic Width in pixels
-SaveSystem,maniac_message_face_height,f,Int32,0x41,48,0,0,Face Graphic Height in pixels
+SaveSystem,maniac_message_face_width,f,Int32,0x40,0,0,0,Face Graphic Width in pixels; < 1 = System default (48)
+SaveSystem,maniac_message_face_height,f,Int32,0x41,0,0,0,Face Graphic Height in pixels; < 1 = System default (48)
 SaveSystem,maniac_message_hook_common_event_id,f,Int32,0x42,0,0,0,Common Event to call for a hook
 SaveSystem,maniac_message_hook_callback_system_variable,f,Int32,0x43,0,0,0,Variable (starting range) populated when hook is invoked
 SaveSystem,maniac_message_hook_callback_system_string_variable,f,Int32,0x44,0,0,0,String Variable populated when hook is invoked
 SaveSystem,maniac_message_hook_callback_user_variable,f,Int32,0x45,0,0,0,Variable (starting range) populated when hook is invoked
 SaveSystem,maniac_message_hook_callback_user_string_variable,f,Int32,0x46,0,0,0,String Variable populated when hook is invoked (TODO: Difference between System and User callback)
 SaveSystem,maniac_battle_origin,f,Int32,0x85,0,0,0,Position of the Battle Screen
+SaveSystem,maniac_message_ignore_mouse,f,Boolean,0x86,True,0,0,Mouse buttons do not advance messages
+SaveSystem,maniac_access_flags,f,ManiacAccess_Flags,0x87,0,0,0,Features disabled by Change Save Access / Change Main Menu Access
 SaveSystem,maniac_frameskip,,Int32,0x88,0,0,0,"FatalMix Frameskip (0=None, 1=1/5, 2=1/3, 3=1/2)"
-SaveSystem,maniac_picture_limit,,Int32,0x89,0,0,0,FatalMix Picture Limit
+SaveSystem,maniac_picture_limit,,Int32,0x89,1000,0,0,FatalMix Picture Limit
 SaveSystem,maniac_options,,Vector<UInt8>,0x8A,,0,0,"Various FatalMix options (XX XA XB XC). A: MsgSkip OFF/RShift (0/4) B: TestPlay Keep/ON/OFF (0/2/4), C: Pause focus lost Wait/Run (0/1)"
 SaveSystem,maniac_joypad_bindings,,Vector<UInt8>,0x8B,,0,0,"JoyLeft, JoyRight, JoyUp, JoyDown, Joy1, ... Joy12"
-SaveSystem,maniac_message_spacing_char,f,Int32,0x8E,0,0,0,Additional spacing between characters in the message window (Editor value - 1)
-SaveSystem,maniac_message_spacing_line,f,Int32,0x8F,0,0,0,Additional spacing between lines in the message window (Editor value - 1)
-BattleCommands,easyrpg_default_atb_mode,f,Enum<SaveSystem_AtbMode>,0xC8,0,0,1,Default ATB mode of RPG 2003 battle system
+SaveSystem,maniac_message_letter_spacing,f,Int32,0x8E,-1,0,0,Additional spacing between characters in the message window (Editor value - 1); < 0 = System default (0)
+SaveSystem,maniac_message_line_spacing,f,Int32,0x8F,-1,0,0,Additional spacing between lines in the message window (Editor value - 1); < 0 = System default (4)
+BattleCommands,easyrpg_default_atb_mode,f,Enum<SaveSystem_AtbMode>,0xC8,-1,0,1,Default ATB mode of RPG 2003 battle system
 BattleCommands,easyrpg_enable_battle_row_command,f,Boolean,0xC9,True,0,1,If the row command should be enabled in RPG Maker 2003 battles
 BattleCommands,easyrpg_sequential_order,f,Boolean,0xCA,False,0,1,If alternative and gauge style battles should behave like traditional style battles
 BattleCommands,easyrpg_disable_row_feature,f,Boolean,0xCB,False,0,1,If the row feature should be disabled in RPG Maker 2003 games
@@ -109,6 +131,7 @@ Item,easyrpg_using_message,f,DBString,0xC9,DBString(kDefaultMessage),0,0,Item us
 Item,easyrpg_max_count,f,Int32,0xCA,-1,0,0,How many the player can carry of this item
 State,easyrpg_immune_states,t,DBBitArray,0xC8,,0,0,States cleared on infliction by this state
 State,easyrpg_immune_states,f,DBBitArray,0xC9,,0,0,States cleared on infliction by this state
+State,maniac_no_battle_turn_elapse,f,Boolean,0x28,False,0,0,The turn counter of the state does not advance in battle
 Terrain,easyrpg_damage_in_percent,f,Boolean,0xC8,False,0,0,If the terrain damage is a percentage
 Terrain,easyrpg_damage_can_kill,f,Boolean,0xC9,False,0,0,If the terrain damage can kill the actors
 Terms,maniac_item_received_a,f,DBString,0xA1,,0,0,Part 1 of item received message (item_received is part 2)
@@ -117,6 +140,8 @@ Terms,maniac_level_up_b,f,DBString,0xA3,,0,0,Part 3 of level up message (level_u
 Terms,maniac_level_up_c,f,DBString,0xA4,,0,0,Part 4 of level up message
 Terms,maniac_exp_received_a,f,DBString,0xA5,,0,0,Part 1 of exp message (exp_received is part 2)
 Terms,maniac_skill_learned_a,f,DBString,0xA6,,0,0,Part 1 of skill learning message (skill_learned is part 2)
+Terms,maniac_name_input_done,f,DBString,0xAB,,0,0,Name input: label of the done key (empty = built-in)
+Terms,maniac_name_input_pages,f,DBString,0xAC,,0,0,"Name input pages: U+0001-separated pairs of page label and key characters (empty = built-in pages)"
 Terms,easyrpg_item_number_separator,f,DBString,0xC8,DBString(kDefaultTerm),0,0,Item number separator
 Terms,easyrpg_skill_cost_separator,f,DBString,0xC9,DBString(kDefaultTerm),0,0,Skill cost separator
 Terms,easyrpg_equipment_arrow,f,DBString,0xCA,DBString(kDefaultTerm),0,0,Equipment window arrow
@@ -137,6 +162,26 @@ Terms,easyrpg_battle2k3_escape,f,DBString,0xD8,DBString(kDefaultTerm),0,1,RPG Ma
 Terms,easyrpg_battle2k3_special_combat_back,f,DBString,0xD9,,0,1,Message for back and pincer attack
 Terms,easyrpg_battle2k3_skill,f,DBString,0xDA,DBString(kDefaultTerm),0,1,RPG Maker 2003 battle general skill start notification
 Terms,easyrpg_battle2k3_item,f,DBString,0xDB,DBString(kDefaultTerm),0,1,RPG Maker 2003 battle general item start notification
+System,maniac_title_hook_common_event_id,f,Ref<CommonEvent>,0x79,0,0,0,Common event run by the title scene hooks; 0 = none
+System,maniac_title_hook_variable_id,f,Ref<Variable>,0x7A,0,0,0,First variable of the title scene hook arguments and results
+System,maniac_title_hook_flags,f,ManiacTitleHook_Flags,0x7B,0,0,0,Title scene hooks to run (one flag per hook event)
+System,maniac_file_hook_common_event_id,f,Ref<CommonEvent>,0x7C,0,0,0,Common event run by the save/load scene hooks; 0 = none
+System,maniac_file_hook_variable_id,f,Ref<Variable>,0x7D,0,0,0,First variable of the save/load scene hook arguments and results
+System,maniac_file_hook_flags,f,ManiacFileHook_Flags,0x7E,0,0,0,Save/load scene hooks to run (one flag per hook event)
+System,maniac_message_font_name,f,DBString,0x80,,0,0,Default message font; empty = built-in font
+System,maniac_message_font_size,f,Int32,0x81,12,0,0,Default message font size in pixels (< 1 = 12)
+System,maniac_message_window_width,f,Int32,0x82,320,0,0,Default message window width in pixels (< 1 = 320)
+System,maniac_message_window_height,f,Int32,0x83,80,0,0,Default message window height in pixels (< 1 = 80)
+System,maniac_message_letter_spacing,f,Int32,0x84,0,0,0,Default additional spacing between characters in pixels (< 0 = 0)
+System,maniac_message_line_spacing,f,Int32,0x85,4,0,0,Default additional spacing between lines in pixels; line pitch = font size + this (< 0 = 4)
+System,maniac_message_face_x,f,Int32,0x86,16,0,0,"Face x margin (left face at x, right face at window width - face width - x)"
+System,maniac_message_face_y,f,Int32,0x87,16,0,0,Face y position in the message window
+System,maniac_message_text_x,f,Int32,0x88,8,0,0,Text x without a left face (< 0 = 8)
+System,maniac_message_text_y,f,Int32,0x89,10,0,0,Text y without a face (< 0 = 8)
+System,maniac_message_text_x_face,f,Int32,0x8A,80,0,0,Text x with a left face (< 0 = face width + 2 * maniac_message_face_x)
+System,maniac_message_text_y_face,f,Int32,0x8B,10,0,0,Text y with a face (< 0 = 10)
+System,maniac_message_face_width,f,Int32,0x8C,48,0,0,Default face width in pixels (< 1 = 48)
+System,maniac_message_face_height,f,Int32,0x8D,48,0,0,Default face height in pixels (< 1 = 48)
 System,easyrpg_alternative_exp,f,Int32,0xC8,0,0,0,Which EXP formula to use: 0=Default 1=2k 2=2k3
 System,easyrpg_battle_options,f,Vector<Int16>,0xC9,"[0,1,2]",0,0,Available battle options where 0=Battle 1=AutoBattle 2=Escape 3=Win 4=Lose
 System,easyrpg_max_actor_hp,f,Int32,0xCA,-1,0,0,Absolute maximum HP value actors can have

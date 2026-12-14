@@ -230,6 +230,69 @@ static TypedField<rpg::SaveScreen, int32_t> static_weather_strength(
 	0,
 	0
 );
+static TypedField<rpg::SaveScreen, std::vector<rpg::ManiacBattleAnimation>> static_maniac_battle_animations(
+	&rpg::SaveScreen::maniac_battle_animations,
+	LSD_Reader::ChunkSaveScreen::maniac_battle_animations,
+	"maniac_battle_animations",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, double> static_maniac_zoom_current_x(
+	&rpg::SaveScreen::maniac_zoom_current_x,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_current_x,
+	"maniac_zoom_current_x",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, double> static_maniac_zoom_finish_x(
+	&rpg::SaveScreen::maniac_zoom_finish_x,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_finish_x,
+	"maniac_zoom_finish_x",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, double> static_maniac_zoom_current_y(
+	&rpg::SaveScreen::maniac_zoom_current_y,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_current_y,
+	"maniac_zoom_current_y",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, double> static_maniac_zoom_finish_y(
+	&rpg::SaveScreen::maniac_zoom_finish_y,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_finish_y,
+	"maniac_zoom_finish_y",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, double> static_maniac_zoom_current_magnify(
+	&rpg::SaveScreen::maniac_zoom_current_magnify,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_current_magnify,
+	"maniac_zoom_current_magnify",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, double> static_maniac_zoom_finish_magnify(
+	&rpg::SaveScreen::maniac_zoom_finish_magnify,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_finish_magnify,
+	"maniac_zoom_finish_magnify",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, int32_t> static_maniac_zoom_time_left(
+	&rpg::SaveScreen::maniac_zoom_time_left,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_time_left,
+	"maniac_zoom_time_left",
+	0,
+	0
+);
+static TypedField<rpg::SaveScreen, int32_t> static_maniac_zoom_layer(
+	&rpg::SaveScreen::maniac_zoom_layer,
+	LSD_Reader::ChunkSaveScreen::maniac_zoom_layer,
+	"maniac_zoom_layer",
+	0,
+	0
+);
 
 
 template <>
@@ -264,6 +327,15 @@ Field<rpg::SaveScreen> const* Struct<rpg::SaveScreen>::fields[] = {
 	&static_battleanim_global,
 	&static_weather,
 	&static_weather_strength,
+	&static_maniac_battle_animations,
+	&static_maniac_zoom_current_x,
+	&static_maniac_zoom_finish_x,
+	&static_maniac_zoom_current_y,
+	&static_maniac_zoom_finish_y,
+	&static_maniac_zoom_current_magnify,
+	&static_maniac_zoom_finish_magnify,
+	&static_maniac_zoom_time_left,
+	&static_maniac_zoom_layer,
 	NULL
 };
 

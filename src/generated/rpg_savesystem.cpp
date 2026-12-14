@@ -23,6 +23,14 @@ std::ostream& operator<<(std::ostream& os, const SaveSystem::ManiacMessageHook_F
 	return os;
 }
 
+std::ostream& operator<<(std::ostream& os, const SaveSystem::ManiacAccess_Flags& obj) {
+	for (size_t i = 0; i < obj.flags.size(); ++i) {
+		os << (i == 0 ? "[" : ", ") << obj.flags[i];
+	}
+	os << "]";
+	return os;
+}
+
 std::ostream& operator<<(std::ostream& os, const SaveSystem& obj) {
 	os << "SaveSystem{";
 	os << "scene="<< obj.scene;
@@ -106,6 +114,8 @@ std::ostream& operator<<(std::ostream& os, const SaveSystem& obj) {
 	os << ", maniac_message_hook_callback_user_variable="<< obj.maniac_message_hook_callback_user_variable;
 	os << ", maniac_message_hook_callback_user_string_variable="<< obj.maniac_message_hook_callback_user_string_variable;
 	os << ", maniac_battle_origin="<< obj.maniac_battle_origin;
+	os << ", maniac_message_ignore_mouse="<< obj.maniac_message_ignore_mouse;
+	os << ", maniac_access_flags="<< obj.maniac_access_flags;
 	os << ", maniac_frameskip="<< obj.maniac_frameskip;
 	os << ", maniac_picture_limit="<< obj.maniac_picture_limit;
 	os << ", maniac_options=";
@@ -118,8 +128,8 @@ std::ostream& operator<<(std::ostream& os, const SaveSystem& obj) {
 		os << (i == 0 ? "[" : ", ") << obj.maniac_joypad_bindings[i];
 	}
 	os << "]";
-	os << ", maniac_message_spacing_char="<< obj.maniac_message_spacing_char;
-	os << ", maniac_message_spacing_line="<< obj.maniac_message_spacing_line;
+	os << ", maniac_message_letter_spacing="<< obj.maniac_message_letter_spacing;
+	os << ", maniac_message_line_spacing="<< obj.maniac_message_line_spacing;
 	os << "}";
 	return os;
 }

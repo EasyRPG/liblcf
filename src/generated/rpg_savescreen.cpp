@@ -47,6 +47,19 @@ std::ostream& operator<<(std::ostream& os, const SaveScreen& obj) {
 	os << ", battleanim_global="<< obj.battleanim_global;
 	os << ", weather="<< obj.weather;
 	os << ", weather_strength="<< obj.weather_strength;
+	os << ", maniac_battle_animations=";
+	for (size_t i = 0; i < obj.maniac_battle_animations.size(); ++i) {
+		os << (i == 0 ? "[" : ", ") << obj.maniac_battle_animations[i];
+	}
+	os << "]";
+	os << ", maniac_zoom_current_x="<< obj.maniac_zoom_current_x;
+	os << ", maniac_zoom_finish_x="<< obj.maniac_zoom_finish_x;
+	os << ", maniac_zoom_current_y="<< obj.maniac_zoom_current_y;
+	os << ", maniac_zoom_finish_y="<< obj.maniac_zoom_finish_y;
+	os << ", maniac_zoom_current_magnify="<< obj.maniac_zoom_current_magnify;
+	os << ", maniac_zoom_finish_magnify="<< obj.maniac_zoom_finish_magnify;
+	os << ", maniac_zoom_time_left="<< obj.maniac_zoom_time_left;
+	os << ", maniac_zoom_layer="<< obj.maniac_zoom_layer;
 	os << "}";
 	return os;
 }

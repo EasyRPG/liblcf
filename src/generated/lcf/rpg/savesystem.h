@@ -55,13 +55,15 @@ namespace rpg {
 			"debug"
 		);
 		enum AtbMode {
+			AtbMode_atb_unspecified = -1,
 			AtbMode_atb_active = 0,
 			AtbMode_atb_wait = 1
 		};
-		static constexpr auto kAtbModeTags = lcf::makeEnumTags<AtbMode>(
-			"atb_active",
-			"atb_wait"
-		);
+		static constexpr auto kAtbModeTags = lcf::EnumTags{
+			AtbMode_atb_unspecified, "atb_unspecified",
+			AtbMode_atb_active, "atb_active",
+			AtbMode_atb_wait, "atb_wait"
+		};
 
 		int32_t scene = 0;
 		int32_t frame_count = 0;
@@ -117,12 +119,12 @@ namespace rpg {
 		std::string background;
 		int32_t save_count = 0;
 		int32_t save_slot = 1;
-		int32_t atb_mode = 0;
+		int32_t atb_mode = -1;
 		std::vector<DBString> maniac_strings;
-		int32_t maniac_message_window_width = 0;
-		int32_t maniac_message_window_height = 0;
+		int32_t maniac_message_window_width = -1;
+		int32_t maniac_message_window_height = -1;
 		DBString maniac_message_font_name;
-		int32_t maniac_message_font_size = 0;
+		int32_t maniac_message_font_size = -1;
 		struct ManiacMessageHook_Flags {
 			union {
 				struct {
@@ -136,20 +138,38 @@ namespace rpg {
 			ManiacMessageHook_Flags() noexcept: user_event(false), create_window(false), destroy_window(false), text_rendering(false)
 			{}
 		} maniac_message_hook_flags;
-		int32_t maniac_message_face_width = 48;
-		int32_t maniac_message_face_height = 48;
+		int32_t maniac_message_face_width = 0;
+		int32_t maniac_message_face_height = 0;
 		int32_t maniac_message_hook_common_event_id = 0;
 		int32_t maniac_message_hook_callback_system_variable = 0;
 		int32_t maniac_message_hook_callback_system_string_variable = 0;
 		int32_t maniac_message_hook_callback_user_variable = 0;
 		int32_t maniac_message_hook_callback_user_string_variable = 0;
 		int32_t maniac_battle_origin = 0;
+		bool maniac_message_ignore_mouse = true;
+		struct ManiacAccess_Flags {
+			union {
+				struct {
+					bool disable_save;
+					bool reserved_1;
+					bool disable_menu;
+					bool disable_fullscreen_key;
+					bool disable_media_options_key;
+					bool disable_debug_key;
+					bool reserved_2;
+					bool disable_reset_key;
+				};
+				std::array<bool, 8> flags;
+			};
+			ManiacAccess_Flags() noexcept: disable_save(false), reserved_1(false), disable_menu(false), disable_fullscreen_key(false), disable_media_options_key(false), disable_debug_key(false), reserved_2(false), disable_reset_key(false)
+			{}
+		} maniac_access_flags;
 		int32_t maniac_frameskip = 0;
-		int32_t maniac_picture_limit = 0;
+		int32_t maniac_picture_limit = 1000;
 		std::vector<uint8_t> maniac_options;
 		std::vector<uint8_t> maniac_joypad_bindings;
-		int32_t maniac_message_spacing_char = 0;
-		int32_t maniac_message_spacing_line = 0;
+		int32_t maniac_message_letter_spacing = -1;
+		int32_t maniac_message_line_spacing = -1;
 	};
 	inline std::ostream& operator<<(std::ostream& os, SaveSystem::Scene code) {
 		os << static_cast<std::underlying_type_t<decltype(code)>>(code);
@@ -169,6 +189,16 @@ namespace rpg {
 	}
 
 	std::ostream& operator<<(std::ostream& os, const SaveSystem::ManiacMessageHook_Flags& obj);
+
+	inline bool operator==(const SaveSystem::ManiacAccess_Flags& l, const SaveSystem::ManiacAccess_Flags& r) {
+		return l.flags == r.flags;
+	}
+
+	inline bool operator!=(const SaveSystem::ManiacAccess_Flags& l, const SaveSystem::ManiacAccess_Flags& r) {
+		return !(l == r);
+	}
+
+	std::ostream& operator<<(std::ostream& os, const SaveSystem::ManiacAccess_Flags& obj);
 
 	inline bool operator==(const SaveSystem& l, const SaveSystem& r) {
 		return l.scene == r.scene
@@ -240,12 +270,14 @@ namespace rpg {
 		&& l.maniac_message_hook_callback_user_variable == r.maniac_message_hook_callback_user_variable
 		&& l.maniac_message_hook_callback_user_string_variable == r.maniac_message_hook_callback_user_string_variable
 		&& l.maniac_battle_origin == r.maniac_battle_origin
+		&& l.maniac_message_ignore_mouse == r.maniac_message_ignore_mouse
+		&& l.maniac_access_flags == r.maniac_access_flags
 		&& l.maniac_frameskip == r.maniac_frameskip
 		&& l.maniac_picture_limit == r.maniac_picture_limit
 		&& l.maniac_options == r.maniac_options
 		&& l.maniac_joypad_bindings == r.maniac_joypad_bindings
-		&& l.maniac_message_spacing_char == r.maniac_message_spacing_char
-		&& l.maniac_message_spacing_line == r.maniac_message_spacing_line;
+		&& l.maniac_message_letter_spacing == r.maniac_message_letter_spacing
+		&& l.maniac_message_line_spacing == r.maniac_message_line_spacing;
 	}
 
 	inline bool operator!=(const SaveSystem& l, const SaveSystem& r) {

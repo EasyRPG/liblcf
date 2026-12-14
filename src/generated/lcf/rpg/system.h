@@ -13,6 +13,7 @@
 #define LCF_RPG_SYSTEM_H
 
 // Headers
+#include <array>
 #include <stdint.h>
 #include <vector>
 #include "lcf/dbstring.h"
@@ -178,7 +179,7 @@ namespace rpg {
 			"class"
 		);
 
-		int32_t ldb_id = 0;
+		int32_t ldb_id = 2000;
 		DBString boat_name;
 		DBString ship_name;
 		DBString airship_name;
@@ -219,20 +220,69 @@ namespace rpg {
 		int32_t battle_end_fadein = 0;
 		int32_t message_stretch = 0;
 		int32_t font_id = 0;
-		int32_t selected_condition = 0;
-		int32_t selected_hero = 0;
+		int32_t selected_condition = 1;
+		int32_t selected_hero = 1;
 		DBString battletest_background;
 		std::vector<TestBattler> battletest_data;
 		int32_t save_count = 0;
-		int32_t battletest_terrain = 0;
+		int32_t battletest_terrain = 1;
 		int32_t battletest_formation = 0;
 		int32_t battletest_condition = 0;
 		int32_t equipment_setting = 0;
-		int32_t battletest_alt_terrain = -1;
+		int32_t battletest_alt_terrain = 0;
 		bool show_frame = false;
 		DBString frame_name;
 		bool invert_animations = false;
 		bool show_title = true;
+		int32_t maniac_title_hook_common_event_id = 0;
+		int32_t maniac_title_hook_variable_id = 0;
+		struct ManiacTitleHook_Flags {
+			union {
+				struct {
+					bool setup;
+					bool pictures;
+					bool window;
+					bool decision;
+					bool every_frame;
+					bool cursor_move;
+					bool new_game;
+				};
+				std::array<bool, 7> flags;
+			};
+			ManiacTitleHook_Flags() noexcept: setup(false), pictures(false), window(false), decision(false), every_frame(false), cursor_move(false), new_game(false)
+			{}
+		} maniac_title_hook_flags;
+		int32_t maniac_file_hook_common_event_id = 0;
+		int32_t maniac_file_hook_variable_id = 0;
+		struct ManiacFileHook_Flags {
+			union {
+				struct {
+					bool layout;
+					bool pictures;
+					bool reserved_1;
+					bool cancel;
+					bool every_frame;
+					bool cursor_move;
+				};
+				std::array<bool, 6> flags;
+			};
+			ManiacFileHook_Flags() noexcept: layout(false), pictures(false), reserved_1(false), cancel(false), every_frame(false), cursor_move(false)
+			{}
+		} maniac_file_hook_flags;
+		DBString maniac_message_font_name;
+		int32_t maniac_message_font_size = 12;
+		int32_t maniac_message_window_width = 320;
+		int32_t maniac_message_window_height = 80;
+		int32_t maniac_message_letter_spacing = 0;
+		int32_t maniac_message_line_spacing = 4;
+		int32_t maniac_message_face_x = 16;
+		int32_t maniac_message_face_y = 16;
+		int32_t maniac_message_text_x = 8;
+		int32_t maniac_message_text_y = 10;
+		int32_t maniac_message_text_x_face = 80;
+		int32_t maniac_message_text_y_face = 10;
+		int32_t maniac_message_face_width = 48;
+		int32_t maniac_message_face_height = 48;
 		int32_t easyrpg_alternative_exp = 0;
 		std::vector<int16_t> easyrpg_battle_options = {0, 1, 2};
 		int32_t easyrpg_max_actor_hp = -1;
@@ -282,6 +332,26 @@ namespace rpg {
 		os << static_cast<std::underlying_type_t<decltype(code)>>(code);
 		return os;
 	}
+
+	inline bool operator==(const System::ManiacTitleHook_Flags& l, const System::ManiacTitleHook_Flags& r) {
+		return l.flags == r.flags;
+	}
+
+	inline bool operator!=(const System::ManiacTitleHook_Flags& l, const System::ManiacTitleHook_Flags& r) {
+		return !(l == r);
+	}
+
+	std::ostream& operator<<(std::ostream& os, const System::ManiacTitleHook_Flags& obj);
+
+	inline bool operator==(const System::ManiacFileHook_Flags& l, const System::ManiacFileHook_Flags& r) {
+		return l.flags == r.flags;
+	}
+
+	inline bool operator!=(const System::ManiacFileHook_Flags& l, const System::ManiacFileHook_Flags& r) {
+		return !(l == r);
+	}
+
+	std::ostream& operator<<(std::ostream& os, const System::ManiacFileHook_Flags& obj);
 
 	inline bool operator==(const System& l, const System& r) {
 		return l.ldb_id == r.ldb_id
@@ -339,6 +409,26 @@ namespace rpg {
 		&& l.frame_name == r.frame_name
 		&& l.invert_animations == r.invert_animations
 		&& l.show_title == r.show_title
+		&& l.maniac_title_hook_common_event_id == r.maniac_title_hook_common_event_id
+		&& l.maniac_title_hook_variable_id == r.maniac_title_hook_variable_id
+		&& l.maniac_title_hook_flags == r.maniac_title_hook_flags
+		&& l.maniac_file_hook_common_event_id == r.maniac_file_hook_common_event_id
+		&& l.maniac_file_hook_variable_id == r.maniac_file_hook_variable_id
+		&& l.maniac_file_hook_flags == r.maniac_file_hook_flags
+		&& l.maniac_message_font_name == r.maniac_message_font_name
+		&& l.maniac_message_font_size == r.maniac_message_font_size
+		&& l.maniac_message_window_width == r.maniac_message_window_width
+		&& l.maniac_message_window_height == r.maniac_message_window_height
+		&& l.maniac_message_letter_spacing == r.maniac_message_letter_spacing
+		&& l.maniac_message_line_spacing == r.maniac_message_line_spacing
+		&& l.maniac_message_face_x == r.maniac_message_face_x
+		&& l.maniac_message_face_y == r.maniac_message_face_y
+		&& l.maniac_message_text_x == r.maniac_message_text_x
+		&& l.maniac_message_text_y == r.maniac_message_text_y
+		&& l.maniac_message_text_x_face == r.maniac_message_text_x_face
+		&& l.maniac_message_text_y_face == r.maniac_message_text_y_face
+		&& l.maniac_message_face_width == r.maniac_message_face_width
+		&& l.maniac_message_face_height == r.maniac_message_face_height
 		&& l.easyrpg_alternative_exp == r.easyrpg_alternative_exp
 		&& l.easyrpg_battle_options == r.easyrpg_battle_options
 		&& l.easyrpg_max_actor_hp == r.easyrpg_max_actor_hp
@@ -431,6 +521,8 @@ namespace rpg {
 		}
 		const auto ctx53 = Context<System, ParentCtx>{ "frame_name", -1, &obj, parent_ctx };
 		f(obj.frame_name, ctx53);
+		const auto ctx62 = Context<System, ParentCtx>{ "maniac_message_font_name", -1, &obj, parent_ctx };
+		f(obj.maniac_message_font_name, ctx62);
 		(void)obj;
 		(void)f;
 		(void)parent_ctx;

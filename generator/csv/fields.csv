@@ -127,7 +127,7 @@ Class,parameters,f,Parameters,0x1F,,0,0,Array x 6 - Short
 Class,exp_base,f,Int32,0x29,300,0,0,Integer
 Class,exp_inflation,f,Int32,0x2A,300,0,0,Integer
 Class,exp_correction,f,Int32,0x2B,0,0,0,Integer
-Class,battler_animation,f,Ref<Animation>,0x3E,0,0,0,Integer
+Class,battler_animation,f,Ref<Animation>,0x3E,1,0,0,Integer
 Class,skills,f,Array<Learning>,0x3F,,1,0,Array - rpg::Learning
 Class,state_ranks,t,Vector<UInt8>,0x47,,0,0,Integer
 Class,state_ranks,f,Vector<UInt8>,0x48,,1,0,Array - Short
@@ -233,7 +233,7 @@ Item,class_set,f,DBBitArray,0x49,,1,1,Array - Flag - RPG2003
 Item,ranged_trajectory,f,Enum<Item_Trajectory>,0x4B,0,0,0,Integer
 Item,ranged_target,f,Enum<Item_Target>,0x4C,0,0,0,Integer
 EnemyAction,kind,f,Enum<EnemyAction_Kind>,0x01,0,1,0,Integer
-EnemyAction,basic,f,Enum<EnemyAction_Basic>,0x02,1,1,0,Integer
+EnemyAction,basic,f,Enum<EnemyAction_Basic>,0x02,0,1,0,Integer
 EnemyAction,skill_id,f,Ref<Skill>,0x03,1,0,0,Integer
 EnemyAction,enemy_id,f,Ref<Enemy>,0x04,1,0,0,Integer
 EnemyAction,condition_type,f,Enum<EnemyAction_ConditionType>,0x05,0,1,0,Integer
@@ -359,7 +359,7 @@ State,reduce_hit_ratio,f,Int32,0x23,100,0,0,Integer
 State,avoid_attacks,f,Boolean,0x24,False,0,1,Flag - RPG2003
 State,reflect_magic,f,Boolean,0x25,False,0,1,Flag - RPG2003
 State,cursed,f,Boolean,0x26,False,0,1,Flag - RPG2003
-State,battler_animation_id,f,Ref<Animation>,0x27,100,0,1,Integer - RPG2003
+State,battler_animation_id,f,Ref<Animation>,0x27,6,0,1,Integer - RPG2003
 State,restrict_skill,f,Boolean,0x29,False,0,0,Flag
 State,restrict_skill_level,f,Int32,0x2A,0,0,0,Integer
 State,restrict_magic,f,Boolean,0x2B,False,0,0,Flag
@@ -518,7 +518,7 @@ TestBattler,shield_id,f,Ref<Item>,0x0C,0,0,0,Integer
 TestBattler,armor_id,f,Ref<Item>,0x0D,0,0,0,Integer
 TestBattler,helmet_id,f,Ref<Item>,0x0E,0,0,0,Integer
 TestBattler,accessory_id,f,Ref<Item>,0x0F,0,0,0,Integer
-System,ldb_id,f,Int32,0x0A,0,0,0,Integer - RPG2003
+System,ldb_id,f,Int32,0x0A,2000,0,0,Integer - RPG2003
 System,boat_name,f,DBString,0x0B,,0,0,String
 System,ship_name,f,DBString,0x0C,,0,0,String
 System,airship_name,f,DBString,0x0D,,0,0,String
@@ -561,16 +561,16 @@ System,battle_end_fadeout,f,Enum<System_FadeOut>,0x41,0,1,0,Integer
 System,battle_end_fadein,f,Enum<System_FadeIn>,0x42,0,1,0,Integer
 System,message_stretch,f,Enum<System_Stretch>,0x47,0,0,0,Integer
 System,font_id,f,Enum<System_Font>,0x48,0,0,0,Integer
-System,selected_condition,f,Int32,0x51,0,0,0,Integer
-System,selected_hero,f,Ref<Actor>,0x52,0,1,0,Integer
+System,selected_condition,f,Int32,0x51,1,0,0,Integer
+System,selected_hero,f,Ref<Actor>,0x52,1,1,0,Integer
 System,battletest_background,f,DBString,0x54,,0,0,String
 System,battletest_data,f,Array<TestBattler>,0x55,,1,0,Array - rpg::TestBattler
 System,save_count,f,Int32,0x5B,0,0,0,Integer
-System,battletest_terrain,f,Ref<Terrain>,0x5E,0,0,0,Integer
+System,battletest_terrain,f,Ref<Terrain>,0x5E,1,0,0,Integer
 System,battletest_formation,f,Enum<System_BattleFormation>,0x5F,0,0,0,Integer
 System,battletest_condition,f,Enum<System_BattleCondition>,0x60,0,0,0,Integer
 System,equipment_setting,f,Enum<System_EquipmentSetting>,0x61,0,0,1,Integer RPG2003 - Whether equipment usage is by Actor or by Class. This is a global setting in RM2k3!
-System,battletest_alt_terrain,f,Ref<Terrain>,0x62,-1,0,1,Integer RPG2003 (EDITOR ONLY) - Double click on Terrain in Troops changes this setting and 0x54. Affects only the RM2k3 editor.
+System,battletest_alt_terrain,f,Ref<Terrain>,0x62,0,0,1,Integer RPG2003 (EDITOR ONLY) - Double click on Terrain in Troops changes this setting and 0x54. Affects only the RM2k3 editor.
 System,show_frame,f,Boolean,0x63,False,0,1,Flag - RPG2003
 System,frame_name,f,DBString,0x64,,0,1,String - RPG2003
 System,invert_animations,f,Boolean,0x65,False,0,1,Flag - RPG2003
@@ -599,11 +599,11 @@ Database,battlecommands,f,BattleCommands,0x1D,,1,1,rpg::BattleCommand - RPG2003
 Database,classes,f,Array<Class>,0x1E,,1,1,rpg::Class - RPG2003
 Database,classD1,f,EmptyBlock,0x1F,,1,1,Duplicated? - Not used - RPG2003
 Database,battleranimations,f,Array<BattlerAnimation>,0x20,,1,1,rpg::BattlerAnimation - RPG2003
-Encounter,troop_id,f,Ref<Troop>,0x01,0,0,0,Integer
+Encounter,troop_id,f,Ref<Troop>,0x01,1,0,0,Integer
 MapInfo,name,f,DBString,0x01,,0,0,String. Note: Map ID 0 used to be game title but it should be ignored (TreeCtrl dummy editor dumped data); always use RPG_RT.ini GameTitle instead
 MapInfo,parent_map,f,Ref<Map>,0x02,0,0,0,Integer. Used to inherit parent map properties
 MapInfo,indentation,f,Int32,0x03,0,0,0,Integer. Dummy editor dumped data. Branch indentation level in TreeCtrl
-MapInfo,type,f,Enum<TreeMap_MapType>,0x04,-1,0,0,Integer
+MapInfo,type,f,Enum<TreeMap_MapType>,0x04,0,0,0,Integer
 MapInfo,scrollbar_x,f,Int32,0x05,0,0,0,Integer. Editor only
 MapInfo,scrollbar_y,f,Int32,0x06,0,0,0,Integer. Editor only
 MapInfo,expanded_node,f,Boolean,0x07,False,0,0,Flag. Editor only
@@ -649,7 +649,7 @@ EventPage,character_index,f,Int32,0x16,0,0,0,Integer
 EventPage,character_direction,f,Enum<EventPage_Direction>,0x17,2,1,0,Integer
 EventPage,character_pattern,f,Enum<EventPage_Frame>,0x18,1,0,0,Integer
 EventPage,translucent,f,Boolean,0x19,False,1,0,Integer
-EventPage,move_type,f,Enum<EventPage_MoveType>,0x1F,1,1,0,Integer
+EventPage,move_type,f,Enum<EventPage_MoveType>,0x1F,0,1,0,Integer
 EventPage,move_frequency,f,Int32,0x20,3,0,0,Integer
 EventPage,trigger,f,Enum<EventPage_Trigger>,0x21,0,1,0,Integer
 EventPage,layer,f,Enum<EventPage_Layers>,0x22,0,1,0,Integer
@@ -680,7 +680,7 @@ Map,generator_mode,f,Enum<Map_GeneratorMode>,0x29,0,0,0,Integer
 Map,top_level,f,Boolean,0x2A,False,0,0,Bool
 Map,generator_tiles,f,Enum<Map_GeneratorTiles>,0x30,0,0,0,Integer
 Map,generator_width,f,Int32,0x31,4,0,0,Integer
-Map,generator_height,f,Int32,0x32,1,0,0,Integer
+Map,generator_height,f,Int32,0x32,2,0,0,Integer
 Map,generator_surround,f,Boolean,0x33,True,0,0,Flag
 Map,generator_upper_wall,f,Boolean,0x34,True,0,0,Flag
 Map,generator_floor_b,f,Boolean,0x35,True,0,0,Flag
@@ -763,7 +763,7 @@ SaveSystem,menu_allowed,f,Boolean,0x7C,True,0,0,
 SaveSystem,background,f,String,0x7D,,0,0,string
 SaveSystem,save_count,f,Int32,0x83,0,0,0,
 SaveSystem,save_slot,f,Int32,0x84,1,0,0,
-SaveSystem,atb_mode,f,Enum<SaveSystem_AtbMode>,0x8C,0,0,1,ATB mode of RPG 2003 battle system.
+SaveSystem,atb_mode,f,Enum<SaveSystem_AtbMode>,0x8C,-1,0,1,"ATB mode of RPG 2003 battle system. 2k3e sets this to 1, otherwise 0"
 SaveScreen,tint_finish_red,f,Int32,0x01,100,0,0,int
 SaveScreen,tint_finish_green,f,Int32,0x02,100,0,0,int
 SaveScreen,tint_finish_blue,f,Int32,0x03,100,0,0,int
@@ -973,9 +973,9 @@ SaveMapEventBase,flying,f,Boolean,0x48,False,0,0,Flag
 SaveMapEventBase,sprite_name,f,String,0x49,,0,0,?
 SaveMapEventBase,sprite_id,f,Int32,0x4A,0,0,0,?
 SaveMapEventBase,processed,f,Boolean,0x4B,False,0,0,Flag whether an event (the hero is also an event) in the current frame processed their movement actions (may also be none). This is required because events are asked every frame to initiate their next movement step if required; but not necessarily in order; because checking passability for an event trying to move onto another tile will trigger any event's movement initiation which is on the target tile (because this way the target event may move away; allowing the other event to move to that tile). This flag ensures that every event processes their possible movements only once per frame even if it was already asked to do so out of order as part of another event's movement initiation.
-SaveMapEventBase,flash_red,f,Int32,0x51,-1,0,0,int
-SaveMapEventBase,flash_green,f,Int32,0x52,-1,0,0,int
-SaveMapEventBase,flash_blue,f,Int32,0x53,-1,0,0,int
+SaveMapEventBase,flash_red,f,Int32,0x51,100,0,0,int
+SaveMapEventBase,flash_green,f,Int32,0x52,100,0,0,int
+SaveMapEventBase,flash_blue,f,Int32,0x53,100,0,0,int
 SaveMapEventBase,flash_current_level,f,Double,0x54,0.0,0,0,double
 SaveMapEventBase,flash_time_left,f,Int32,0x55,0,0,0,int
 SaveMapEvent,waiting_execution,f,Boolean,0x65,False,0,0,If true; this event is waiting for foreground execution.
