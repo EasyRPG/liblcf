@@ -102,6 +102,15 @@ TEST_CASE("HasValue") {
 	REQUIRE(ini.HasValue("OtherSection", "SomeKey"));
 }
 
+TEST_CASE("HasSection") {
+	auto ini = load_ini();
+
+	REQUIRE(ini.HasSection("Section"));
+	REQUIRE(ini.HasSection("othersection"));
+	REQUIRE_FALSE(ini.HasSection("MissingSection"));
+	REQUIRE_FALSE(ini.HasSection("Sect"));
+}
+
 TEST_SUITE_END();
 
 #endif
