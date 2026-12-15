@@ -79,7 +79,7 @@ namespace rpg {
 
 		int ID = 0;
 		int32_t kind = 0;
-		int32_t basic = 1;
+		int32_t basic = 0;
 		int32_t skill_id = 1;
 		int32_t enemy_id = 1;
 		int32_t condition_type = 0;

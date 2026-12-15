@@ -95,7 +95,7 @@ namespace rpg {
 		bool avoid_attacks = false;
 		bool reflect_magic = false;
 		bool cursed = false;
-		int32_t battler_animation_id = 100;
+		int32_t battler_animation_id = 6;
 		bool restrict_skill = false;
 		int32_t restrict_skill_level = 0;
 		bool restrict_magic = false;

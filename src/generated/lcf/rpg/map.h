@@ -80,7 +80,7 @@ namespace rpg {
 		bool top_level = false;
 		int32_t generator_tiles = 0;
 		int32_t generator_width = 4;
-		int32_t generator_height = 1;
+		int32_t generator_height = 2;
 		bool generator_surround = true;
 		bool generator_upper_wall = true;
 		bool generator_floor_b = true;

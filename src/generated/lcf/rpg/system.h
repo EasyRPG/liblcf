@@ -178,7 +178,7 @@ namespace rpg {
 			"class"
 		);
 
-		int32_t ldb_id = 0;
+		int32_t ldb_id = 2000;
 		DBString boat_name;
 		DBString ship_name;
 		DBString airship_name;
@@ -219,16 +219,16 @@ namespace rpg {
 		int32_t battle_end_fadein = 0;
 		int32_t message_stretch = 0;
 		int32_t font_id = 0;
-		int32_t selected_condition = 0;
-		int32_t selected_hero = 0;
+		int32_t selected_condition = 1;
+		int32_t selected_hero = 1;
 		DBString battletest_background;
 		std::vector<TestBattler> battletest_data;
 		int32_t save_count = 0;
-		int32_t battletest_terrain = 0;
+		int32_t battletest_terrain = 1;
 		int32_t battletest_formation = 0;
 		int32_t battletest_condition = 0;
 		int32_t equipment_setting = 0;
-		int32_t battletest_alt_terrain = -1;
+		int32_t battletest_alt_terrain = 0;
 		bool show_frame = false;
 		DBString frame_name;
 		bool invert_animations = false;
