@@ -35,7 +35,7 @@ namespace LSD_Reader {
 	std::time_t ToUnixTimestamp(double ms);
 
 	/**
-	 * Returns current system time encoded in Delphi's TDateTime format.
+	 * Returns the current system time (or the given time) as local time encoded in Delphi's TDateTime format.
 	 */
 	double GenerateTimestamp(std::time_t t = std::time(nullptr));
 

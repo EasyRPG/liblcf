@@ -7,6 +7,10 @@
  * file that was distributed with this source code.
  */
 
+#include <cstdlib>
+#include <ctime>
+#include <time.h>
+
 #include "lcf/lsd/reader.h"
 #include "doctest.h"
 
@@ -54,6 +58,52 @@ TEST_CASE("conversion to TDateTime") {
 
 	/* small rounding difference allowed */
 	CHECK(doctest::Approx(current) == LSD_Reader::ToTDateTime(current_timestamp));
+}
+
+TEST_CASE("GenerateTimestamp uses local time") {
+	auto set_timezone = [](const char* tz) {
+#ifdef _WIN32
+		_putenv_s("TZ", tz);
+		_tzset();
+#else
+		setenv("TZ", tz, 1);
+		tzset();
+#endif
+	};
+
+	// Pretty close to the first commit of EasyRPG Player (2007-05-06 06:06:29 UTC)
+	std::time_t const t = 1178431200; // 2007-05-06 06:00:00 UTC
+
+	SUBCASE("UTC+1 (east)") {
+		set_timezone("CET-1");
+		CheckTime(LSD_Reader::GenerateTimestamp(t), 2007, 5, 6, 7, 0, 0);
+	}
+
+	SUBCASE("UTC-8 (west, previous day)") {
+		set_timezone("PST8");
+		CheckTime(LSD_Reader::GenerateTimestamp(t), 2007, 5, 5, 22, 0, 0);
+	}
+
+	SUBCASE("UTC+5:30 (east, half hour)") {
+		set_timezone("IST-5:30");
+		CheckTime(LSD_Reader::GenerateTimestamp(t), 2007, 5, 6, 11, 30, 0);
+	}
+
+	SUBCASE("daylight saving time") {
+		set_timezone("CET-1CEST,M3.5.0,M10.5.0/3");
+		// 2025-07-01 18:00:00 UTC
+		CheckTime(LSD_Reader::GenerateTimestamp(1751392800), 2025, 7, 1, 20, 0, 0);
+	}
+
+	SUBCASE("year boundary") {
+		set_timezone("CET-1");
+		// 2024-12-31 23:30:00 UTC
+		CheckTime(LSD_Reader::GenerateTimestamp(1735687800), 2025, 1, 1, 0, 30, 0);
+
+		set_timezone("EST5");
+		// 2025-01-01 02:00:00 UTC
+		CheckTime(LSD_Reader::GenerateTimestamp(1735696800), 2024, 12, 31, 21, 0, 0);
+	}
 }
 
 TEST_SUITE_END();
