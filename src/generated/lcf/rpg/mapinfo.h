@@ -66,7 +66,7 @@ namespace rpg {
 		DBString name;
 		int32_t parent_map = 0;
 		int32_t indentation = 0;
-		int32_t type = -1;
+		int32_t type = 0;
 		int32_t scrollbar_x = 0;
 		int32_t scrollbar_y = 0;
 		bool expanded_node = false;
