@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16...3.28 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.22...4.4 FATAL_ERROR)
 
 project(liblcf VERSION 0.8.1 LANGUAGES CXX)
 
@@ -340,16 +340,8 @@ if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 endif()
 
 # endianess checking
-if(${CMAKE_VERSION} VERSION_GREATER_EQUAL 3.20)
-	if (CMAKE_CXX_BYTE_ORDER STREQUAL "BIG_ENDIAN")
-		target_compile_definitions(lcf PRIVATE WORDS_BIGENDIAN=1)
-	endif()
-else()
-	include(TestBigEndian)
-	test_big_endian(WORDS_BIGENDIAN)
-	if(WORDS_BIGENDIAN)
-		target_compile_definitions(lcf PRIVATE WORDS_BIGENDIAN=1)
-	endif()
+if(CMAKE_CXX_BYTE_ORDER STREQUAL "BIG_ENDIAN")
+	target_compile_definitions(lcf PRIVATE WORDS_BIGENDIAN=1)
 endif()
 
 # Add optional library name postfix
