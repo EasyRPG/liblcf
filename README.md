@@ -68,7 +68,7 @@ https://wiki.easyrpg.org/development/compiling/liblcf/autotools
 Building requirements:
 
 - pkg-config (Not on Windows)
-- CMake >= 3.10
+- CMake >= 3.22
 
 Step-by-step instructions:
 

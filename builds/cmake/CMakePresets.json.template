@@ -11,7 +11,7 @@
 	"configurePresets": [
 		{
 			"name": "",
-			"displayName": "Use system environment"
+			"displayName": "System environment"
 		},
 		{
 			"name": "linux",
@@ -50,11 +50,32 @@
 			"inherits": "win-user"
 		},
 		{
+			"name": "windows-x86-vs2026",
+			"displayName": "Windows (x86) using Visual Studio 2026",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "Win32",
+			"cacheVariables": {
+				"VCPKG_TARGET_TRIPLET": "x86-windows-static"
+			},
+			"inherits": "win-user"
+		},
+		{
+			"name": "windows-x64-vs2026",
+			"displayName": "Windows (x64) using Visual Studio 2026",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"cacheVariables": {
+				"VCPKG_TARGET_TRIPLET": "x64-windows-static"
+			},
+			"inherits": "win-user"
+		},
+		{
 			"name": "macos",
 			"displayName": "macOS",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/osx",
-				"CMAKE_OSX_DEPLOYMENT_TARGET": "10.9"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/macos/universal",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "10.9",
+				"CMAKE_OSX_ARCHITECTURES": "x86_64;arm64"
 			},
 			"condition": {
 				"type": "equals",
@@ -64,12 +85,104 @@
 		},
 		{
 			"name": "emscripten",
-			"displayName": "Emscripten (Web)",
+			"displayName": "Emscripten Web",
 			"toolchainFile": "$env{EASYRPG_BUILDSCRIPTS}/emscripten/emsdk-portable/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
 			"cacheVariables": {
-				"LIBLCF_ENABLE_TOOLS": "OFF",
 				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/emscripten",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/emscripten"
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			}
+		},
+		{
+			"name": "android-armeabi-v7a",
+			"displayName": "Android armeabi-v7a",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "armeabi-v7a",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/armeabi-v7a-toolchain"
+			},
+			"inherits": "android-user"
+		},
+		{
+			"name": "android-arm64-v8a",
+			"displayName": "Android arm64-v8a",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "arm64-v8a",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/arm64-v8a-toolchain"
+			},
+			"inherits": "android-user"
+		},
+		{
+			"name": "android-x86",
+			"displayName": "Android x86",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "x86",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/x86-toolchain"
+			},
+			"inherits": "android-user"
+		},
+		{
+			"name": "android-x86_64",
+			"displayName": "Android x86_64",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "x86_64",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/x86_64-toolchain"
+			},
+			"inherits": "android-user"
+		},
+		{
+			"name": "ios-armv7",
+			"displayName": "iOS armv7",
+			"cacheVariables": {
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/ios/armv7",
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"CMAKE_SYSTEM_NAME": "iOS",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "9.0",
+				"CMAKE_OSX_ARCHITECTURES": "armv7",
+				"CMAKE_CXX_FLAGS": "-fno-aligned-allocation",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			},
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
+		},
+		{
+			"name": "ios-arm64",
+			"displayName": "iOS arm64",
+			"cacheVariables": {
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/ios/arm64",
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"CMAKE_SYSTEM_NAME": "iOS",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "9.0",
+				"CMAKE_OSX_ARCHITECTURES": "arm64",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			},
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
+		},
+		{
+			"name": "tvos",
+			"displayName": "tvOS",
+			"cacheVariables": {
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/tvos",
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"CMAKE_SYSTEM_NAME": "tvOS",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "13.0",
+				"CMAKE_OSX_ARCHITECTURES": "arm64",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			},
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
 			}
 		},
 		{
@@ -77,8 +190,7 @@
 			"displayName": "Nintendo 3DS",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/3DS.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/3ds",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/3ds"
 			},
 			"inherits": "dkp-user"
 		},
@@ -87,8 +199,7 @@
 			"displayName": "Nintendo Switch",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/Switch.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/switch",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/switch"
 			},
 			"inherits": "dkp-user"
 		},
@@ -97,8 +208,7 @@
 			"displayName": "Nintendo Wii",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/Wii.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wii",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wii"
 			},
 			"inherits": "dkp-user"
 		},
@@ -107,8 +217,7 @@
 			"displayName": "Nintendo WiiU",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/WiiU.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wiiu",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wiiu"
 			},
 			"inherits": "dkp-user"
 		},
@@ -119,42 +228,6 @@
 			"cacheVariables": {
 				"LIBLCF_ENABLE_TOOLS": "OFF"
 			}
-		},
-		{
-			"name": "android-armeabi-v7a",
-			"displayName": "Android (armeabi-v7a)",
-			"cacheVariables": {
-				"ANDROID_ABI": "armeabi-v7a",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/armeabi-v7a-toolchain"
-			},
-			"inherits": "android-user"
-		},
-		{
-			"name": "android-arm64-v8a",
-			"displayName": "Android (arm64-v8a)",
-			"cacheVariables": {
-				"ANDROID_ABI": "arm64-v8a",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/arm64-v8a-toolchain"
-			},
-			"inherits": "android-user"
-		},
-		{
-			"name": "android-x86",
-			"displayName": "Android (x86)",
-			"cacheVariables": {
-				"ANDROID_ABI": "x86",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/x86-toolchain"
-			},
-			"inherits": "android-user"
-		},
-		{
-			"name": "android-x86_64",
-			"displayName": "Android (x86_64)",
-			"cacheVariables": {
-				"ANDROID_ABI": "x86_64",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/x86_64-toolchain"
-			},
-			"inherits": "android-user"
 		}
 	],
 	"buildPresets": [],

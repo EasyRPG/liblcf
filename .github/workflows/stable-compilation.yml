@@ -15,19 +15,37 @@ defaults:
 
 jobs:
   docker:
-    name: ${{ matrix.image }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.image }} (${{ matrix.os.arch }})
+    runs-on: ${{ matrix.os.name }}
     container:
       image: ${{ matrix.image }}
+    env:
+      # compiled files kept between runs, outside of the checkout
+      CCACHE_DIR: /ccache
+      CCACHE_COMPILERCHECK: content
 
     strategy:
       fail-fast: false
       matrix:
         image:
-          - ubuntu:20.04  # CMake 3.16.3 - g++ 9.3.0  - LTS
-          - debian:11     # CMake 3.18.4 - g++ 10.2.1 - oldstable
-          - ubuntu:22.04  # CMake 3.22.1 - g++ 11.2.0 - LTS
-          - debian:12     # CMake 3.25.1 - g++ 12.2.0 - stable
+          #   version of: # CMake  | g++    |     support end  #
+          # ----------------------------------------------------
+          - ubuntu:22.04  # 3.22.1 | 11.2.0 | LTS       (5/27) #
+          - debian:12     # 3.25.1 | 12.2.0 | LTS       (6/28) #
+          - debian:13     # 3.31.6 | 14.2.0 | stable    (8/28) #
+          - ubuntu:26.04  # 4.2.3  | 15.2.0 | stable    (5/31) #
+        os:
+          - arch: x86_64
+            name: ubuntu-latest
+          - arch: arm64
+            name: ubuntu-26.04-arm
+        exclude:
+          - os:
+              arch: arm64
+            image: ubuntu:22.04 # too old
+          - os:
+              arch: x86_64
+            image: ubuntu:26.04 # recent enough to be tested in the wild
 
     steps:
       - name: Install dependencies
@@ -35,17 +53,30 @@ jobs:
           export DEBIAN_FRONTEND="noninteractive"
           apt-get update
           apt-get install -y --no-install-recommends --no-install-suggests \
-            ca-certificates build-essential cmake ninja-build git \
+            ca-certificates build-essential cmake ninja-build git ccache \
             libicu-dev libexpat1-dev libinih-dev
 
       - name: Clone Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Restore ccache
+        uses: actions/cache/restore@v6
+        with:
+          path: /ccache
+          key: ccache-${{ matrix.image }}-${{ matrix.os.arch }}-${{ github.sha }}
+          restore-keys: ccache-${{ matrix.image }}-${{ matrix.os.arch }}-
 
       - name: Compile
+        id: compile
         run: |
           cmake -G Ninja -B build . \
-            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          ccache -z
           cmake --build build
+          # drop what no build used for 14 days
+          ccache --evict-older-than 14d
+          ccache -s
 
       - name: Install
         run: |
@@ -53,3 +84,11 @@ jobs:
 
       - name: Test
         run: cmake --build build --target check
+
+      # also when the build or the tests failed: what compiled is kept
+      - name: Save ccache
+        if: ${{ !cancelled() && steps.compile.outcome != 'skipped' }}
+        uses: actions/cache/save@v6
+        with:
+          path: /ccache
+          key: ccache-${{ matrix.image }}-${{ matrix.os.arch }}-${{ github.sha }}
