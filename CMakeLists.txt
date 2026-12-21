@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16...3.28 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.22...4.4 FATAL_ERROR)
 
 project(liblcf VERSION 0.8.1 LANGUAGES CXX)
 
@@ -19,7 +19,13 @@ option(LIBLCF_ENABLE_INSTALL "Whether to add an install target (default: ON)" ${
 set(CMAKE_DEBUG_POSTFIX "d" CACHE STRING "Override CMAKE_DEBUG_POSTFIX.")
 
 # Dependencies provided by CMake Presets
+option(LIBLCF_FIND_ROOT_PATH_APPEND
+	"Append CMAKE_PREFIX_PATH to CMAKE_FIND_ROOT_PATH. Works around problematic CMake Toolchain files" OFF)
+
 list(APPEND CMAKE_PREFIX_PATH "${LIBLCF_PREFIX_PATH_APPEND}")
+if(LIBLCF_FIND_ROOT_PATH_APPEND)
+	list(APPEND CMAKE_FIND_ROOT_PATH "${CMAKE_PREFIX_PATH}")
+endif()
 
 # C++17 is required
 set(CMAKE_CXX_STANDARD 17)
@@ -340,16 +346,8 @@ if (NOT CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 endif()
 
 # endianess checking
-if(${CMAKE_VERSION} VERSION_GREATER_EQUAL 3.20)
-	if (CMAKE_CXX_BYTE_ORDER STREQUAL "BIG_ENDIAN")
-		target_compile_definitions(lcf PRIVATE WORDS_BIGENDIAN=1)
-	endif()
-else()
-	include(TestBigEndian)
-	test_big_endian(WORDS_BIGENDIAN)
-	if(WORDS_BIGENDIAN)
-		target_compile_definitions(lcf PRIVATE WORDS_BIGENDIAN=1)
-	endif()
+if(CMAKE_CXX_BYTE_ORDER STREQUAL "BIG_ENDIAN")
+	target_compile_definitions(lcf PRIVATE WORDS_BIGENDIAN=1)
 endif()
 
 # Add optional library name postfix

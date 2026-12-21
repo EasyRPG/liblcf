@@ -23,7 +23,7 @@
 		},
 		{
 			"name": "debug",
-			"displayName": "Use system environment (Debug)",
+			"displayName": "System environment (Debug)",
 			"inherits": [
 				"parent",
 				"type-debug"
@@ -31,7 +31,7 @@
 		},
 		{
 			"name": "relwithdebinfo",
-			"displayName": "Use system environment (RelWithDebInfo)",
+			"displayName": "System environment (RelWithDebInfo)",
 			"inherits": [
 				"parent",
 				"type-relwithdebinfo"
@@ -39,7 +39,7 @@
 		},
 		{
 			"name": "release",
-			"displayName": "Use system environment (Release)",
+			"displayName": "System environment (Release)",
 			"inherits": [
 				"parent",
 				"type-release"
@@ -179,10 +179,79 @@
 			]
 		},
 		{
+			"name": "windows-x86-vs2026-parent",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "Win32",
+			"cacheVariables": {
+				"VCPKG_TARGET_TRIPLET": "x86-windows-static"
+			},
+			"inherits": "win-user",
+			"hidden": true
+		},
+		{
+			"name": "windows-x86-vs2026-debug",
+			"displayName": "Windows (x86) using Visual Studio 2026 (Debug)",
+			"inherits": [
+				"windows-x86-vs2026-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "windows-x86-vs2026-relwithdebinfo",
+			"displayName": "Windows (x86) using Visual Studio 2026 (RelWithDebInfo)",
+			"inherits": [
+				"windows-x86-vs2026-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "windows-x86-vs2026-release",
+			"displayName": "Windows (x86) using Visual Studio 2026 (Release)",
+			"inherits": [
+				"windows-x86-vs2026-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "windows-x64-vs2026-parent",
+			"generator": "Visual Studio 18 2026",
+			"architecture": "x64",
+			"cacheVariables": {
+				"VCPKG_TARGET_TRIPLET": "x64-windows-static"
+			},
+			"inherits": "win-user",
+			"hidden": true
+		},
+		{
+			"name": "windows-x64-vs2026-debug",
+			"displayName": "Windows (x64) using Visual Studio 2026 (Debug)",
+			"inherits": [
+				"windows-x64-vs2026-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "windows-x64-vs2026-relwithdebinfo",
+			"displayName": "Windows (x64) using Visual Studio 2026 (RelWithDebInfo)",
+			"inherits": [
+				"windows-x64-vs2026-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "windows-x64-vs2026-release",
+			"displayName": "Windows (x64) using Visual Studio 2026 (Release)",
+			"inherits": [
+				"windows-x64-vs2026-parent",
+				"type-release"
+			]
+		},
+		{
 			"name": "macos-parent",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/osx",
-				"CMAKE_OSX_DEPLOYMENT_TARGET": "10.9"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/macos/universal",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "10.9",
+				"CMAKE_OSX_ARCHITECTURES": "x86_64;arm64"
 			},
 			"condition": {
 				"type": "equals",
@@ -220,16 +289,16 @@
 			"name": "emscripten-parent",
 			"toolchainFile": "$env{EASYRPG_BUILDSCRIPTS}/emscripten/emsdk-portable/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
 			"cacheVariables": {
-				"LIBLCF_ENABLE_TOOLS": "OFF",
 				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/emscripten",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/emscripten"
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
 			},
 			"hidden": true,
 			"inherits": "base-user"
 		},
 		{
 			"name": "emscripten-debug",
-			"displayName": "Emscripten (Web) (Debug)",
+			"displayName": "Emscripten Web (Debug)",
 			"inherits": [
 				"emscripten-parent",
 				"type-debug"
@@ -237,7 +306,7 @@
 		},
 		{
 			"name": "emscripten-relwithdebinfo",
-			"displayName": "Emscripten (Web) (RelWithDebInfo)",
+			"displayName": "Emscripten Web (RelWithDebInfo)",
 			"inherits": [
 				"emscripten-parent",
 				"type-relwithdebinfo"
@@ -245,9 +314,272 @@
 		},
 		{
 			"name": "emscripten-release",
-			"displayName": "Emscripten (Web) (Release)",
+			"displayName": "Emscripten Web (Release)",
 			"inherits": [
 				"emscripten-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "android-armeabi-v7a-parent",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "armeabi-v7a",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/armeabi-v7a-toolchain"
+			},
+			"inherits": "android-user",
+			"hidden": true
+		},
+		{
+			"name": "android-armeabi-v7a-debug",
+			"displayName": "Android armeabi-v7a (Debug)",
+			"inherits": [
+				"android-armeabi-v7a-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "android-armeabi-v7a-relwithdebinfo",
+			"displayName": "Android armeabi-v7a (RelWithDebInfo)",
+			"inherits": [
+				"android-armeabi-v7a-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "android-armeabi-v7a-release",
+			"displayName": "Android armeabi-v7a (Release)",
+			"inherits": [
+				"android-armeabi-v7a-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "android-arm64-v8a-parent",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "arm64-v8a",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/arm64-v8a-toolchain"
+			},
+			"inherits": "android-user",
+			"hidden": true
+		},
+		{
+			"name": "android-arm64-v8a-debug",
+			"displayName": "Android arm64-v8a (Debug)",
+			"inherits": [
+				"android-arm64-v8a-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "android-arm64-v8a-relwithdebinfo",
+			"displayName": "Android arm64-v8a (RelWithDebInfo)",
+			"inherits": [
+				"android-arm64-v8a-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "android-arm64-v8a-release",
+			"displayName": "Android arm64-v8a (Release)",
+			"inherits": [
+				"android-arm64-v8a-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "android-x86-parent",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "x86",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/x86-toolchain"
+			},
+			"inherits": "android-user",
+			"hidden": true
+		},
+		{
+			"name": "android-x86-debug",
+			"displayName": "Android x86 (Debug)",
+			"inherits": [
+				"android-x86-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "android-x86-relwithdebinfo",
+			"displayName": "Android x86 (RelWithDebInfo)",
+			"inherits": [
+				"android-x86-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "android-x86-release",
+			"displayName": "Android x86 (Release)",
+			"inherits": [
+				"android-x86-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "android-x86_64-parent",
+			"cacheVariables": {
+				"CMAKE_ANDROID_ARCH_ABI": "x86_64",
+				"CMAKE_ANDROID_API": "21",
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/android/x86_64-toolchain"
+			},
+			"inherits": "android-user",
+			"hidden": true
+		},
+		{
+			"name": "android-x86_64-debug",
+			"displayName": "Android x86_64 (Debug)",
+			"inherits": [
+				"android-x86_64-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "android-x86_64-relwithdebinfo",
+			"displayName": "Android x86_64 (RelWithDebInfo)",
+			"inherits": [
+				"android-x86_64-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "android-x86_64-release",
+			"displayName": "Android x86_64 (Release)",
+			"inherits": [
+				"android-x86_64-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "ios-armv7-parent",
+			"cacheVariables": {
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/ios/armv7",
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"CMAKE_SYSTEM_NAME": "iOS",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "9.0",
+				"CMAKE_OSX_ARCHITECTURES": "armv7",
+				"CMAKE_CXX_FLAGS": "-fno-aligned-allocation",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			},
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			},
+			"hidden": true,
+			"inherits": "base-user"
+		},
+		{
+			"name": "ios-armv7-debug",
+			"displayName": "iOS armv7 (Debug)",
+			"inherits": [
+				"ios-armv7-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "ios-armv7-relwithdebinfo",
+			"displayName": "iOS armv7 (RelWithDebInfo)",
+			"inherits": [
+				"ios-armv7-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "ios-armv7-release",
+			"displayName": "iOS armv7 (Release)",
+			"inherits": [
+				"ios-armv7-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "ios-arm64-parent",
+			"cacheVariables": {
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/ios/arm64",
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"CMAKE_SYSTEM_NAME": "iOS",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "9.0",
+				"CMAKE_OSX_ARCHITECTURES": "arm64",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			},
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			},
+			"hidden": true,
+			"inherits": "base-user"
+		},
+		{
+			"name": "ios-arm64-debug",
+			"displayName": "iOS arm64 (Debug)",
+			"inherits": [
+				"ios-arm64-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "ios-arm64-relwithdebinfo",
+			"displayName": "iOS arm64 (RelWithDebInfo)",
+			"inherits": [
+				"ios-arm64-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "ios-arm64-release",
+			"displayName": "iOS arm64 (Release)",
+			"inherits": [
+				"ios-arm64-parent",
+				"type-release"
+			]
+		},
+		{
+			"name": "tvos-parent",
+			"cacheVariables": {
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/tvos",
+				"LIBLCF_FIND_ROOT_PATH_APPEND": "ON",
+				"CMAKE_SYSTEM_NAME": "tvOS",
+				"CMAKE_OSX_DEPLOYMENT_TARGET": "13.0",
+				"CMAKE_OSX_ARCHITECTURES": "arm64",
+				"LIBLCF_ENABLE_TOOLS": "OFF"
+			},
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			},
+			"hidden": true,
+			"inherits": "base-user"
+		},
+		{
+			"name": "tvos-debug",
+			"displayName": "tvOS (Debug)",
+			"inherits": [
+				"tvos-parent",
+				"type-debug"
+			]
+		},
+		{
+			"name": "tvos-relwithdebinfo",
+			"displayName": "tvOS (RelWithDebInfo)",
+			"inherits": [
+				"tvos-parent",
+				"type-relwithdebinfo"
+			]
+		},
+		{
+			"name": "tvos-release",
+			"displayName": "tvOS (Release)",
+			"inherits": [
+				"tvos-parent",
 				"type-release"
 			]
 		},
@@ -255,8 +587,7 @@
 			"name": "3ds-parent",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/3DS.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/3ds",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/3ds"
 			},
 			"inherits": "dkp-user",
 			"hidden": true
@@ -289,8 +620,7 @@
 			"name": "switch-parent",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/Switch.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/switch",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/switch"
 			},
 			"inherits": "dkp-user",
 			"hidden": true
@@ -323,8 +653,7 @@
 			"name": "wii-parent",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/Wii.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wii",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wii"
 			},
 			"inherits": "dkp-user",
 			"hidden": true
@@ -357,8 +686,7 @@
 			"name": "wiiu-parent",
 			"toolchainFile": "$env{DEVKITPRO}/cmake/WiiU.cmake",
 			"cacheVariables": {
-				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wiiu",
-				"LIBLCF_ENABLE_TOOLS": "OFF"
+				"LIBLCF_PREFIX_PATH_APPEND": "$env{EASYRPG_BUILDSCRIPTS}/wiiu"
 			},
 			"inherits": "dkp-user",
 			"hidden": true
@@ -417,138 +745,6 @@
 			"displayName": "PlayStation Vita (Release)",
 			"inherits": [
 				"psvita-parent",
-				"type-release"
-			]
-		},
-		{
-			"name": "android-armeabi-v7a-parent",
-			"cacheVariables": {
-				"ANDROID_ABI": "armeabi-v7a",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/armeabi-v7a-toolchain"
-			},
-			"inherits": "android-user",
-			"hidden": true
-		},
-		{
-			"name": "android-armeabi-v7a-debug",
-			"displayName": "Android (armeabi-v7a) (Debug)",
-			"inherits": [
-				"android-armeabi-v7a-parent",
-				"type-debug"
-			]
-		},
-		{
-			"name": "android-armeabi-v7a-relwithdebinfo",
-			"displayName": "Android (armeabi-v7a) (RelWithDebInfo)",
-			"inherits": [
-				"android-armeabi-v7a-parent",
-				"type-relwithdebinfo"
-			]
-		},
-		{
-			"name": "android-armeabi-v7a-release",
-			"displayName": "Android (armeabi-v7a) (Release)",
-			"inherits": [
-				"android-armeabi-v7a-parent",
-				"type-release"
-			]
-		},
-		{
-			"name": "android-arm64-v8a-parent",
-			"cacheVariables": {
-				"ANDROID_ABI": "arm64-v8a",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/arm64-v8a-toolchain"
-			},
-			"inherits": "android-user",
-			"hidden": true
-		},
-		{
-			"name": "android-arm64-v8a-debug",
-			"displayName": "Android (arm64-v8a) (Debug)",
-			"inherits": [
-				"android-arm64-v8a-parent",
-				"type-debug"
-			]
-		},
-		{
-			"name": "android-arm64-v8a-relwithdebinfo",
-			"displayName": "Android (arm64-v8a) (RelWithDebInfo)",
-			"inherits": [
-				"android-arm64-v8a-parent",
-				"type-relwithdebinfo"
-			]
-		},
-		{
-			"name": "android-arm64-v8a-release",
-			"displayName": "Android (arm64-v8a) (Release)",
-			"inherits": [
-				"android-arm64-v8a-parent",
-				"type-release"
-			]
-		},
-		{
-			"name": "android-x86-parent",
-			"cacheVariables": {
-				"ANDROID_ABI": "x86",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/x86-toolchain"
-			},
-			"inherits": "android-user",
-			"hidden": true
-		},
-		{
-			"name": "android-x86-debug",
-			"displayName": "Android (x86) (Debug)",
-			"inherits": [
-				"android-x86-parent",
-				"type-debug"
-			]
-		},
-		{
-			"name": "android-x86-relwithdebinfo",
-			"displayName": "Android (x86) (RelWithDebInfo)",
-			"inherits": [
-				"android-x86-parent",
-				"type-relwithdebinfo"
-			]
-		},
-		{
-			"name": "android-x86-release",
-			"displayName": "Android (x86) (Release)",
-			"inherits": [
-				"android-x86-parent",
-				"type-release"
-			]
-		},
-		{
-			"name": "android-x86_64-parent",
-			"cacheVariables": {
-				"ANDROID_ABI": "x86_64",
-				"CMAKE_FIND_ROOT_PATH": "$env{EASYRPG_BUILDSCRIPTS}/android/x86_64-toolchain"
-			},
-			"inherits": "android-user",
-			"hidden": true
-		},
-		{
-			"name": "android-x86_64-debug",
-			"displayName": "Android (x86_64) (Debug)",
-			"inherits": [
-				"android-x86_64-parent",
-				"type-debug"
-			]
-		},
-		{
-			"name": "android-x86_64-relwithdebinfo",
-			"displayName": "Android (x86_64) (RelWithDebInfo)",
-			"inherits": [
-				"android-x86_64-parent",
-				"type-relwithdebinfo"
-			]
-		},
-		{
-			"name": "android-x86_64-release",
-			"displayName": "Android (x86_64) (Release)",
-			"inherits": [
-				"android-x86_64-parent",
 				"type-release"
 			]
 		}
@@ -615,6 +811,30 @@
 			"configurePreset": "windows-x64-vs2022-release"
 		},
 		{
+			"name": "windows-x86-vs2026-debug",
+			"configurePreset": "windows-x86-vs2026-debug"
+		},
+		{
+			"name": "windows-x86-vs2026-relwithdebinfo",
+			"configurePreset": "windows-x86-vs2026-relwithdebinfo"
+		},
+		{
+			"name": "windows-x86-vs2026-release",
+			"configurePreset": "windows-x86-vs2026-release"
+		},
+		{
+			"name": "windows-x64-vs2026-debug",
+			"configurePreset": "windows-x64-vs2026-debug"
+		},
+		{
+			"name": "windows-x64-vs2026-relwithdebinfo",
+			"configurePreset": "windows-x64-vs2026-relwithdebinfo"
+		},
+		{
+			"name": "windows-x64-vs2026-release",
+			"configurePreset": "windows-x64-vs2026-release"
+		},
+		{
 			"name": "macos-debug",
 			"configurePreset": "macos-debug"
 		},
@@ -637,6 +857,90 @@
 		{
 			"name": "emscripten-release",
 			"configurePreset": "emscripten-release"
+		},
+		{
+			"name": "android-armeabi-v7a-debug",
+			"configurePreset": "android-armeabi-v7a-debug"
+		},
+		{
+			"name": "android-armeabi-v7a-relwithdebinfo",
+			"configurePreset": "android-armeabi-v7a-relwithdebinfo"
+		},
+		{
+			"name": "android-armeabi-v7a-release",
+			"configurePreset": "android-armeabi-v7a-release"
+		},
+		{
+			"name": "android-arm64-v8a-debug",
+			"configurePreset": "android-arm64-v8a-debug"
+		},
+		{
+			"name": "android-arm64-v8a-relwithdebinfo",
+			"configurePreset": "android-arm64-v8a-relwithdebinfo"
+		},
+		{
+			"name": "android-arm64-v8a-release",
+			"configurePreset": "android-arm64-v8a-release"
+		},
+		{
+			"name": "android-x86-debug",
+			"configurePreset": "android-x86-debug"
+		},
+		{
+			"name": "android-x86-relwithdebinfo",
+			"configurePreset": "android-x86-relwithdebinfo"
+		},
+		{
+			"name": "android-x86-release",
+			"configurePreset": "android-x86-release"
+		},
+		{
+			"name": "android-x86_64-debug",
+			"configurePreset": "android-x86_64-debug"
+		},
+		{
+			"name": "android-x86_64-relwithdebinfo",
+			"configurePreset": "android-x86_64-relwithdebinfo"
+		},
+		{
+			"name": "android-x86_64-release",
+			"configurePreset": "android-x86_64-release"
+		},
+		{
+			"name": "ios-armv7-debug",
+			"configurePreset": "ios-armv7-debug"
+		},
+		{
+			"name": "ios-armv7-relwithdebinfo",
+			"configurePreset": "ios-armv7-relwithdebinfo"
+		},
+		{
+			"name": "ios-armv7-release",
+			"configurePreset": "ios-armv7-release"
+		},
+		{
+			"name": "ios-arm64-debug",
+			"configurePreset": "ios-arm64-debug"
+		},
+		{
+			"name": "ios-arm64-relwithdebinfo",
+			"configurePreset": "ios-arm64-relwithdebinfo"
+		},
+		{
+			"name": "ios-arm64-release",
+			"configurePreset": "ios-arm64-release"
+		},
+		{
+			"name": "tvos-debug",
+			"configurePreset": "tvos-debug"
+		},
+		{
+			"name": "tvos-relwithdebinfo",
+			"configurePreset": "tvos-relwithdebinfo"
+		},
+		{
+			"name": "tvos-release",
+			"configurePreset": "tvos-release"
 		},
 		{
 			"name": "3ds-debug",
@@ -697,54 +1001,6 @@
 		{
 			"name": "psvita-release",
 			"configurePreset": "psvita-release"
-		},
-		{
-			"name": "android-armeabi-v7a-debug",
-			"configurePreset": "android-armeabi-v7a-debug"
-		},
-		{
-			"name": "android-armeabi-v7a-relwithdebinfo",
-			"configurePreset": "android-armeabi-v7a-relwithdebinfo"
-		},
-		{
-			"name": "android-armeabi-v7a-release",
-			"configurePreset": "android-armeabi-v7a-release"
-		},
-		{
-			"name": "android-arm64-v8a-debug",
-			"configurePreset": "android-arm64-v8a-debug"
-		},
-		{
-			"name": "android-arm64-v8a-relwithdebinfo",
-			"configurePreset": "android-arm64-v8a-relwithdebinfo"
-		},
-		{
-			"name": "android-arm64-v8a-release",
-			"configurePreset": "android-arm64-v8a-release"
-		},
-		{
-			"name": "android-x86-debug",
-			"configurePreset": "android-x86-debug"
-		},
-		{
-			"name": "android-x86-relwithdebinfo",
-			"configurePreset": "android-x86-relwithdebinfo"
-		},
-		{
-			"name": "android-x86-release",
-			"configurePreset": "android-x86-release"
-		},
-		{
-			"name": "android-x86_64-debug",
-			"configurePreset": "android-x86_64-debug"
-		},
-		{
-			"name": "android-x86_64-relwithdebinfo",
-			"configurePreset": "android-x86_64-relwithdebinfo"
-		},
-		{
-			"name": "android-x86_64-release",
-			"configurePreset": "android-x86_64-release"
 		}
 	],
 	"testPresets": []
