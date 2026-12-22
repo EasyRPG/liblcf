@@ -31,7 +31,19 @@ std::time_t LSD_Reader::ToUnixTimestamp(double ms) {
 }
 
 double LSD_Reader::GenerateTimestamp(std::time_t t) {
-	return ToTDateTime(t);
+	// Compute offset between local and UTC
+	const std::tm lt = *std::localtime(&t);
+	const std::tm gt = *std::gmtime(&t);
+
+	// Different by at most one day (more is impossible)
+	long days = lt.tm_yday - gt.tm_yday;
+	if (lt.tm_year != gt.tm_year) {
+		days = lt.tm_year > gt.tm_year ? 1 : -1;
+	}
+	const long offset = days * 86400L + (lt.tm_hour - gt.tm_hour) * 3600L
+		+ (lt.tm_min - gt.tm_min) * 60L + (lt.tm_sec - gt.tm_sec);
+
+	return ToTDateTime(t + offset);
 }
 
 void LSD_Reader::PrepareSave(rpg::Save& save, int32_t version, int32_t codepage) {
